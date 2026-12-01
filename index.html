@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Coin Bot">
+<meta name="application-name" content="Coin Bot">
+<meta name="theme-color" content="#000000">
+<title>Coin Bot</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;height:100%;height:100dvh;background:#000;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;}
+  body{display:flex;align-items:center;justify-content:center;overflow:hidden;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    box-sizing:border-box;}
+  canvas{display:block;max-width:100%;max-height:100%;}
+</style>
+</head>
+<body>
+<canvas id="c" width="720" height="900" title="click = replay the last few bot events"></canvas>
+<script>/*__INLINE_DATA__*/</script>
+<script>
+/* =====================================================================
+   $25 NEW-COIN TEST — LIVE WIDGET   (one renderer, two ways to load data)
+   - Prices: browser connects straight to Coinbase's PUBLIC market-data feed
+     (wss://ws-feed.exchange.coinbase.com ticker, REST fallback). No key, no login.
+   - Bot events / balance: data.json (served over http) or data.js (file:// widget),
+     re-read every 60 s. The bot itself decides every 15 minutes, so scans / buys /
+     zaps arrive in 15-minute batches while prices move live.
+   - Nothing in this file can place or cancel an order. No credentials anywhere.
+   Optional URL params:  ?src=<url to data.json>   ?preview (sample zap animation)
+   ===================================================================== */
+const LW=720, LH=900;
+const cv=document.getElementById('c'), g=cv.getContext('2d');
+const F='"JetBrains Mono","Roboto Mono",ui-monospace,Menlo,Consolas,monospace';
+const COL={green:"#39ff6a",red:"#ff3b4e",cyan:"#22e5ff",purple:"#b026ff",magenta:"#e040fb",grey:"#7a7a7a",dim:"#4a4a4a",white:"#f2f2f2",orange:"#ff9a1f",amber:"#ffc13a"};
+const Q=new URLSearchParams(location.search);
+const CAPTURE=location.hash.includes('capture');
+const PREVIEW=Q.has('preview')||location.hash.includes('preview');
+let DATA=window.__DATA__||null;
+let T=0;                       // animation clock (s). real-time in the browser, virtual in capture
+let K=1;                       // backing-store scale
+
+/* ---------- helpers ---------- */
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const lerp=(a,b,f)=>a+(b-a)*f;
+const ease=x=>{x=clamp(x);return x*x*(3-2*x);};
+function text(s,x,y,c,sz=12,w=400,al='left'){g.font=`${w} ${sz}px ${F}`;g.fillStyle=c;g.textAlign=al;g.textBaseline='middle';g.fillText(s,x,y);}
+function tw(s,sz,w=400){g.font=`${w} ${sz}px ${F}`;return g.measureText(s).width;}
+function rrect(x,y,w,h,r){g.beginPath();g.roundRect(x,y,w,h,r);}
+const money=(v,sign)=>(sign&&v>=0?'+':v<0?'-':'')+'$'+Math.abs(v).toFixed(2);
+function fmtP(p){if(p==null||!isFinite(p))return '—';if(p>=100)return p.toFixed(2);if(p>=1)return p.toFixed(3);if(p>=0.01)return p.toFixed(4);if(p>=0.0001)return p.toFixed(6).replace(/0+$/,'');return p.toExponential(2).replace('e-','e-');}
+const sym=p=>p.replace(/-USDC?$/,'');
+function panel(x,y,w,h,title,right,rc){
+  g.fillStyle='rgba(8,8,8,0.93)';g.fillRect(x,y,w,h);g.strokeStyle='#262626';g.lineWidth=1;g.strokeRect(x+.5,y+.5,w-1,h-1);
+  g.fillStyle=COL.orange;g.fillRect(x+8,y+9,6,6);text(title,x+20,y+12,COL.cyan,11.5,700);
+  if(right)text(right,x+w-8,y+12,rc||COL.grey,11,700,'right');
+}
+function etClock(iso){try{return new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',hour12:true}).format(new Date(iso))+' ET';}catch(e){return '';}}
+
+/* ---------- live prices (Coinbase public, no key) ---------- */
+const live={};                 // pair -> {p, open24, tick(T), prev, hist:[{t,p}], base1h, flash, flashDir, disp}
+let ws=null, wsAt=0, wsPairs=[];
+function L(pair){return live[pair]||(live[pair]={p:null,open24:null,tick:-99,flashDir:0,disp:0,hist:[],base:null});}
+function setPrice(pair,p,open24){
+  const o=L(pair); if(!isFinite(p))return;
+  if(o.p!=null&&p!==o.p){o.flashDir=p>o.p?1:-1;o.tick=T;}
+  o.p=p; if(open24)o.open24=open24; o.at=Date.now();
+  const last=o.hist[o.hist.length-1]; if(!last||Date.now()-last.t>4000){o.hist.push({t:Date.now(),p});if(o.hist.length>120)o.hist.shift();}
+}
+function wsConnect(pairs){
+  wsPairs=pairs.slice();
+  try{ if(ws){ws.onclose=null;ws.close();}
+    ws=new WebSocket('wss://ws-feed.exchange.coinbase.com');
+    ws.onopen=()=>ws.send(JSON.stringify({type:'subscribe',product_ids:wsPairs,channels:['ticker']}));
+    ws.onmessage=ev=>{try{const m=JSON.parse(ev.data);if(m.type==='ticker'&&m.price){wsAt=Date.now();setPrice(m.product_id,+m.price,+m.open_24h);}}catch(e){}};
+    ws.onclose=()=>{setTimeout(()=>wsConnect(wsPairs),4000);};
+    ws.onerror=()=>{try{ws.close();}catch(e){}};
+  }catch(e){}
+}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function restPoll(pairs){   // staggered to stay under Coinbase's public rate limit
+  for(const id of pairs){try{const r=await fetch('https://api.exchange.coinbase.com/products/'+id+'/ticker');if(r.ok){const j=await r.json();setPrice(id,+j.price);}}catch(e){} await sleep(120);}
+}
+async function loadCandles(pairs){
+  const end=new Date(),start=new Date(end.getTime()-3*3600e3);
+  for(const id of pairs){try{
+    const r=await fetch(`https://api.exchange.coinbase.com/products/${id}/candles?granularity=300&start=${start.toISOString()}&end=${end.toISOString()}`);
+    if(r.ok){const c=(await r.json()).sort((a,b)=>a[0]-b[0]);const o=L(id);
+    o.cand=c.map(x=>x[4]); if(c.length>=12)o.base=c[c.length-12][4]; else if(c.length)o.base=c[0][3];}
+  }catch(e){} await sleep(120);}
+}
+setInterval(()=>{ if(!DATA)return; if(Date.now()-wsAt>12000) restPoll(radarPairs()); },5000);
+
+/* ---------- data load (every 60 s) ---------- */
+const seen=new Set(); let first=true;
+function radarPairs(){return (DATA&&DATA.radar||[]).map(r=>r.pair);}
+async function pullData(){
+  let d=null;
+  try{
+    if(location.protocol.startsWith('http')||Q.get('src')){
+      const r=await fetch((Q.get('src')||'data.json')+(Q.get('src')?'':'?_='+Date.now()),{cache:'no-store'}); if(r.ok)d=await r.json();
+    }else{
+      await new Promise(res=>{const s=document.createElement('script');s.src='data.js?_='+Date.now();s.onload=()=>{d=window.__DATA__;s.remove();res();};s.onerror=()=>{s.remove();res();};document.head.appendChild(s);});
+      if(!d)d=window.__DATA__;
+    }
+  }catch(e){}
+  if(d)applyData(d);
+}
+let lastPairs='';
+let slotOf={};            // pair -> slot index (stable positions)
+function assignSlots(){
+  const pairs=radarPairs(); const used=new Set(); const next={};
+  pairs.forEach(p=>{ if(slotOf[p]!=null&&slotOf[p]<12){next[p]=slotOf[p];used.add(slotOf[p]);} });
+  let s=0; pairs.forEach(p=>{ if(next[p]==null){ while(used.has(s))s++; next[p]=s;used.add(s);} });
+  slotOf=next;
+}
+const nodeSt={};          // pair -> {mode:'idle'|'ok'|'zapped', reason}
+function applyData(d){
+  const oldPairs=lastPairs;
+  DATA=d; assignSlots();
+  // persistent node state from the event history
+  (d.events||[]).forEach(e=>{ if(e.type==='zap')nodeSt[e.pair]={mode:'zapped',reason:e.reason||'rejected'}; else if(e.type==='scan'||e.type==='exit')nodeSt[e.pair]={mode:'ok'}; });
+  const evs=d.events||[];
+  if(first){
+    // on open: replay the most recent real events so the zap is seen straight away
+    evs.slice(-4).forEach(e=>enqueue(e,{replay:true}));
+    evs.forEach(e=>seen.add(e.id)); first=false;
+    if(PREVIEW||d.preview)previewSeq();
+  }else{
+    evs.forEach(e=>{ if(!seen.has(e.id)){seen.add(e.id);enqueue(e,{});} });
+  }
+  const pairs=radarPairs(); const heldPairs=(d.positions||[]).map(p=>p.pair);
+  pairs.forEach(p=>L(p)); 
+  if(pairs.join()!==oldPairs){ lastPairs=pairs.join(); window.__init=(async()=>{await restPoll(pairs);await loadCandles(pairs);})(); if(!CAPTURE)wsConnect([...new Set([...pairs,...heldPairs])]); }
+}
+
+/* ---------- event animation queue ---------- */
+const queue=[]; let lastEnd=0;
+const DUR={zap:3.6,buy:3.0,exit:2.6,scan:1.1};
+function enqueue(e,o={}){
+  const dur=DUR[e.type]||1.5; const start=o.start!=null?o.start:Math.max(T,lastEnd);
+  queue.push({e,start,dur,replay:!!o.replay,preview:!!o.preview,applied:false});
+  lastEnd=Math.max(lastEnd,start+dur-0.5);
+}
+function previewSeq(){
+  const R=(DATA.radar||[]); if(R.length<6)return; const P=i=>R[i%R.length].pair;
+  const s=(start,e)=>enqueue(Object.assign({id:'pv'+start},e),{start,preview:true});
+  s(0.6,{type:'scan',pair:P(4)});
+  s(1.8,{type:'zap',pair:P(6),reason:'spread too wide'});
+  s(5.0,{type:'zap',pair:P(1),reason:'volume too low'});
+  s(8.6,{type:'buy',pair:P(8),usd:5,price:(live[P(8)]||{}).p});
+  s(11.8,{type:'zap',pair:P(3),reason:'stopped out',kind:'stopout',pnl:-0.75});
+  s(14.9,{type:'exit',pair:P(8),kind:'take',pnl:1.0});
+}
+cv.addEventListener('click',()=>{ (DATA.events||[]).slice(-3).forEach(e=>enqueue(e,{replay:true})); });
+
+/* ---------- geometry ---------- */
+const RC={x:360,y:370}, RXr=236, RYr=140;
+const BODY={x:360,y:370};
+function slotPos(slot){ const a=-Math.PI/2+Math.PI/12+slot*Math.PI*2/12; return {a,x:RC.x+Math.cos(a)*RXr,y:RC.y+Math.sin(a)*RYr}; }
+function nodes(){
+  return (DATA.radar||[]).map(r=>{
+    const sp=slotPos(slotOf[r.pair]||0); const o=L(r.pair);
+    // radial displacement from the last hour's move + live flash
+    const base=o.base||o.open24; const dev=(o.p&&base)?(o.p/base-1):0;
+    const targetDisp=clamp(dev*260,-1,1)*22;
+    o.disp=lerp(o.disp,targetDisp,0.08);
+    const wob=Math.sin(T*1.6+sp.a*3)*2.2+(T-o.tick<0.6?Math.sin((T-o.tick)*40)*2.5*o.flashDir:0);
+    const rr=1+(o.disp+wob)/170;
+    return {pair:r.pair,tag:r.tag,a:sp.a,x:RC.x+Math.cos(sp.a)*RXr*rr,y:RC.y+Math.sin(sp.a)*RYr*rr,slot:slotOf[r.pair]||0,o,r};
+  });
+}
+
+/* ---------- drawing primitives ---------- */
+function bolt(x1,y1,x2,y2,seed,jit=16,segs=10){
+  const rr=rng(seed),pts=[[x1,y1]]; const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len;
+  for(let i=1;i<segs;i++){const f=i/segs,j=(rr()-.5)*2*jit*Math.sin(f*Math.PI);pts.push([x1+dx*f+nx*j,y1+dy*f+ny*j]);}
+  pts.push([x2,y2]);
+  const path=()=>{g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));};
+  g.lineJoin='round';g.lineCap='round';
+  g.save();g.shadowColor='#ff2a5a';g.shadowBlur=34;g.strokeStyle='rgba(255,40,90,.6)';g.lineWidth=15;path();g.stroke();
+  g.shadowColor='#ffffff';g.shadowBlur=14;g.strokeStyle='#ffb0ff';g.lineWidth=7;path();g.stroke();
+  g.shadowBlur=6;g.strokeStyle='#ffffff';g.lineWidth=3;path();g.stroke();g.restore();
+  // fork
+  const k=3+Math.floor(rr()*3),b=pts[k],e=[b[0]+(rr()-.5)*70,b[1]+(rr()-.5)*70];
+  g.save();g.shadowColor='#ff2a5a';g.shadowBlur=14;g.strokeStyle='#fff';g.lineWidth=1.6;g.beginPath();g.moveTo(b[0],b[1]);g.lineTo((b[0]+e[0])/2+(rr()-.5)*12,(b[1]+e[1])/2+(rr()-.5)*12);g.lineTo(e[0],e[1]);g.stroke();g.restore();
+}
+function tentacle(S,E,wavT,wid0,col1,col2,bend=1,amp=7){
+  const mx=(S.x+E.x)/2,my=(S.y+E.y)/2,dx=E.x-S.x,dy=E.y-S.y,len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len;
+  const cb=Math.sin(wavT*2.2)*len*0.16*bend, C={x:mx+nx*cb,y:my+ny*cb};
+  const N=30,pts=[];
+  for(let i=0;i<=N;i++){const u=i/N,a=(1-u)*(1-u),b=2*(1-u)*u,c=u*u;let x=a*S.x+b*C.x+c*E.x,y=a*S.y+b*C.y+c*E.y;const w=Math.sin(u*9-wavT*5)*amp*Math.sin(u*Math.PI)*.8;pts.push([x+nx*w,y+ny*w,u]);}
+  g.lineCap='round';
+  for(let i=0;i<N;i++){const u=pts[i][2];g.strokeStyle=u<0.5?col1:col2;g.lineWidth=lerp(wid0,3,u);g.beginPath();g.moveTo(pts[i][0],pts[i][1]);g.lineTo(pts[i+1][0],pts[i+1][1]);g.stroke();}
+  // suckers
+  g.fillStyle='rgba(255,200,255,.35)';for(let i=4;i<N;i+=4){g.beginPath();g.arc(pts[i][0],pts[i][1],lerp(2.4,1,pts[i][2]),0,7);g.fill();}
+  return pts[N];
+}
+function drawBG(){
+  g.fillStyle='#000';g.fillRect(0,0,LW,LH);
+  g.strokeStyle='#101010';g.lineWidth=1;g.beginPath();
+  for(let x=0;x<=LW;x+=24){g.moveTo(x+.5,0);g.lineTo(x+.5,LH);}for(let y=0;y<=LH;y+=24){g.moveTo(0,y+.5);g.lineTo(LW,y+.5);}g.stroke();
+}
+function smiley(x,y,r){g.fillStyle=COL.white;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.fillStyle='#000';g.beginPath();g.arc(x-r*.35,y-r*.2,r*.13,0,7);g.arc(x+r*.35,y-r*.2,r*.13,0,7);g.fill();g.strokeStyle='#000';g.lineWidth=1.6;g.beginPath();g.arc(x,y+r*.05,r*.5,.2*Math.PI,.8*Math.PI);g.stroke();}
+
+/* ---------- numbers (live) ---------- */
+function calc(){
+  const A=DATA.account||{},pos=DATA.positions||[],stake=(DATA.test||{}).stake||25;
+  let mv=0,un=0; const rows=pos.map(p=>{const px=L(p.pair).p??p.price_at_build??p.entry;const v=px*p.size;mv+=v;un+=v-p.cost;return Object.assign({},p,{px,val:v,pnl:v-p.cost,pct:p.cost?(v/p.cost-1)*100:0});});
+  const eq=(A.cash_usd??stake)+mv, pl=eq-stake, realized=pl-un;
+  return {cash:A.cash_usd??stake,mv,un,eq,pl,realized,rows,stake};
+}
+function wsLive(){return Date.now()-wsAt<8000;}
+function anyLive(){return Object.values(live).some(o=>o.at&&Date.now()-o.at<20000);}
+
+/* ---------- screen parts ---------- */
+function drawHeader(N){
+  smiley(30,29,13);text("GROK",52,30,COL.white,22,800);text("/ #night-desk",52+tw("GROK",22,800)+8,31,COL.grey,14);
+  const st=DATA.status||'waiting',ended=st==='ended';
+  const col=st==='live'?COL.green:st==='waiting'?COL.amber:COL.grey;
+  const label=DATA.preview||PREVIEW?'PREVIEW':(DATA.status_text||'LIVE');
+  const pulse=Math.sin(T*4)>0;
+  const lw=tw(label,12,800)+30; const x=LW-14-lw;
+  g.fillStyle=(PREVIEW||DATA.preview)?COL.orange:col;if(st==='live'&&pulse&&!PREVIEW)g.fillStyle='#22b04a';rrect(x,17,lw,24,4);g.fill();
+  g.fillStyle='#000';g.beginPath();g.arc(x+12,29,3.5,0,7);g.fill();text(label,x+22,30,'#000',12,800);
+  const lv=anyLive();
+  text((lv?'● prices LIVE':'○ prices connecting…')+'  ·  bot decides every 15 min',LW-14,52,lv?COL.green:COL.grey,11,400,'right');
+  text('test '+(DATA.test?DATA.test.start_et+' → '+DATA.test.end_et:''),52,52,COL.dim,11);
+  g.strokeStyle='#222';g.beginPath();g.moveTo(12,62.5);g.lineTo(LW-12,62.5);g.stroke();
+}
+function drawStats(c){
+  const C=DATA.counters||{},y=68,h=62,gap=6,w=(LW-24-gap*4)/5; const plC=c.pl>=0?COL.green:COL.red;
+  const open=(DATA.positions||[]).length;
+  const cards=[
+    ['CASH',money(c.cash),COL.white,DATA.account&&DATA.account.balance_as_of_et?'as of '+DATA.account.balance_as_of_et.replace(/^\S+\s/,''):'stake'],
+    ['OPEN',`${open} / ${(DATA.test||{}).max_open||2}`,open?COL.green:COL.white,'holding '+money(c.mv)],
+    ['EQUITY',money(c.eq),COL.white,'stake '+money(c.stake)],
+    ['P/L',money(c.pl,1),plC,`real ${money(c.realized,1)} · unr ${money(c.un,1)}`],
+    ['SCAN·BUY·ZAP',`${C.scanned||0}·${C.bought||0}·${C.zapped||0}`,COL.white,'zaps ⚡ '+(C.zapped||0)]
+  ];
+  cards.forEach(([l,v,col,sub],i)=>{const x=12+i*(w+gap);g.fillStyle='#090909';g.fillRect(x,y,w,h);g.strokeStyle='#222';g.strokeRect(x+.5,y+.5,w-1,h-1);
+    text(l,x+8,y+12,COL.grey,10.5);text(v,x+8,y+34,col,i===3?22:19,800);text(sub,x+8,y+52,COL.dim,9.5);});
+}
+let flashAmt=0;
+function drawRadar(N,c){
+  const px=12,py=136,pw=LW-24,ph=458;
+  g.save();rrect(px,py,pw,ph,3);g.clip();
+  g.fillStyle='#050508';g.fillRect(px,py,pw,ph);
+  // rings
+  g.strokeStyle='#14252b';g.lineWidth=1;
+  for(let k=1;k<=4;k++){g.beginPath();g.ellipse(RC.x,RC.y,RXr*k/3.6,RYr*k/3.6,0,0,7);g.stroke();}
+  g.beginPath();g.moveTo(px,RC.y+.5);g.lineTo(px+pw,RC.y+.5);g.moveTo(RC.x+.5,py);g.lineTo(RC.x+.5,py+ph);g.stroke();
+  // sweep
+  const sw=T*0.9;
+  for(let i=0;i<26;i++){const a0=sw-i*0.035,a1=a0+0.04;g.fillStyle=`rgba(34,229,255,${0.17*(1-i/26)})`;g.beginPath();g.moveTo(RC.x,RC.y);g.ellipse(RC.x,RC.y,RXr*1.12,RYr*1.12,0,a0,a1);g.closePath();g.fill();}
+  g.strokeStyle='rgba(34,229,255,.55)';g.beginPath();g.moveTo(RC.x,RC.y);g.lineTo(RC.x+Math.cos(sw)*RXr*1.12,RC.y+Math.sin(sw)*RYr*1.12);g.stroke();
+  text('TRACKING '+N.length+' COINS · live prices',px+10,py+14,COL.cyan,11,700);
+  text('NEW · MOVER · WATCH = how the coin got on the radar',px+pw-10,py+14,COL.dim,10,400,'right');
+
+  // active anims
+  const act=queue.filter(q=>T>=q.start&&T<q.start+q.dur);
+  // apply persistent state changes when anim passes its "impact" moment
+  for(const q of queue){ if(!q.applied&&T>=q.start+(q.e.type==='zap'?1.5:q.e.type==='buy'?1.6:1.0)){q.applied=true; const e=q.e;
+    if(e.type==='zap')nodeSt[e.pair]={mode:'zapped',reason:e.reason||'rejected'}; else if(e.type==='scan'||e.type==='exit')nodeSt[e.pair]={mode:'ok'}; else if(e.type==='buy')nodeSt[e.pair]={mode:'ok'}; } }
+  const nodeByPair=Object.fromEntries(N.map(n=>[n.pair,n]));
+  const heldPairs=new Set((DATA.positions||[]).map(p=>p.pair));
+  const buyAnimHeld=new Set(queue.filter(q=>q.e.type==='buy'&&q.preview&&T>=q.start+1.6).map(q=>q.e.pair));
+  const exitAnimDone=new Set(queue.filter(q=>q.e.type==='exit'&&q.preview&&T>=q.start+1.0).map(q=>q.e.pair));
+  exitAnimDone.forEach(p=>buyAnimHeld.delete(p));
+  buyAnimHeld.forEach(p=>heldPairs.add(p));
+
+  // look target for the eyes: active anim node, else node nearest the sweep
+  let look=null; if(act.length){look=nodeByPair[act[act.length-1].e.pair];}
+  if(!look){let best=1e9;N.forEach(n=>{let d=Math.abs(((n.a-sw)%(7*Math.PI/3.5)+2*Math.PI*8)%(2*Math.PI));d=Math.min(d,2*Math.PI-d);if(d<best){best=d;look=n;}});}
+
+  // resting + held tentacles
+  const used={};
+  const tentBase=i=>{const a=i*Math.PI*2/8+Math.PI/8;return {a,x:BODY.x+Math.cos(a)*30,y:BODY.y+Math.sin(a)*22};};
+  const idxFor=n=>Math.round(((Math.atan2(n.y-BODY.y,n.x-BODY.x)-Math.PI/8)/(Math.PI*2/8)+8))%8;
+  // held
+  const heldNodes=N.filter(n=>heldPairs.has(n.pair)); heldNodes.forEach(n=>{used[idxFor(n)]=n;});
+  const actTent={}; act.forEach(q=>{const n=nodeByPair[q.e.pair];if(!n)return;let i=idxFor(n);if(used[i]&&used[i]!==n){i=(i+1)%8;}actTent[q.e.pair]=i;used[i]=n;});
+  for(let i=0;i<8;i++){
+    if(used[i])continue; const b=tentBase(i),L0=58+Math.sin(T*1.3+i)*8,a=b.a+Math.sin(T*1.1+i*1.7)*0.22;
+    tentacle(b,{x:b.x+Math.cos(a)*L0,y:b.y+Math.sin(a)*L0*0.8},T+i,12,'#7a1fd0','#b33dff',1,5);
+  }
+  heldNodes.forEach(n=>{const i=idxFor(n);const b=tentBase(i);const tip=nodeEdge(b,n,26);tentacle(b,tip,T+i,13,'#12803a','#39ff6a',0.5,4);});
+
+  // nodes
+  N.forEach(n=>drawNode(n,heldPairs.has(n.pair),act));
+
+  // active animations (tentacles, bolts, bursts)
+  let banner=null;
+  act.forEach(q=>{
+    const n=nodeByPair[q.e.pair]; if(!n)return; const e=q.e,u=T-q.start,i=actTent[q.e.pair]??idxFor(n),b=tentBase(i);
+    if(e.type==='scan'){const ext=u<0.45?ease(u/0.45):1-ease((u-0.45)/0.6);const tip=tentacle(b,lerpPt(b,nodeEdge(b,n,24),ext),T+i,12,'#7a1fd0','#22e5ff',1,4);
+      if(u>0.35&&u<0.9){g.strokeStyle=`rgba(34,229,255,${1-(u-.35)/.55})`;g.lineWidth=2;g.beginPath();g.arc(n.x,n.y,22+(u-.35)*50,0,7);g.stroke();}}
+    else if(e.type==='zap'){
+      const ext=u<0.8?ease(u/0.8):u<2.5?1:1-ease((u-2.5)/1.0);
+      const edge=nodeEdge(b,n,22),tip=tentacle(b,lerpPt(b,edge,ext),T+i,14,'#8d1fe0','#ff3b4e',1,3);
+      if(u>0.8&&u<1.7){ // LIGHTNING
+        const fr=Math.floor(T*26);
+        bolt(tip[0],tip[1],n.x,n.y,fr*7+1,15);bolt(tip[0],tip[1],n.x+(rng(fr)()-.5)*26,n.y+(rng(fr+3)()-.5)*26,fr*7+2,22);
+        bolt(b.x,b.y,tip[0],tip[1],fr*7+5,10,6);
+        flashAmt=Math.max(flashAmt,0.05+0.07*Math.sin(T*60)**2);
+        g.fillStyle='rgba(255,60,90,.35)';g.beginPath();g.arc(n.x,n.y,30+Math.sin(T*50)*4,0,7);g.fill();
+      }
+      if(u>=1.7&&u<2.6){const f=(u-1.7)/0.9,rr=rng(Math.floor(q.start*10)+9);
+        g.strokeStyle=`rgba(255,59,78,${1-f})`;g.lineWidth=4*(1-f)+1;g.beginPath();g.arc(n.x,n.y,20+f*70,0,7);g.stroke();
+        for(let k=0;k<18;k++){const ang=rr()*7,sp=40+rr()*70;g.fillStyle=`rgba(${rr()>.5?'255,255,255':'255,70,110'},${1-f})`;g.beginPath();g.arc(n.x+Math.cos(ang)*sp*f,n.y+Math.sin(ang)*sp*f,3*(1-f)+1,0,7);g.fill();}}
+      banner={t:'ZAPPED',pair:e.pair,sub:(e.kind==='stopout'?'STOPPED OUT'+(e.pnl!=null?' '+money(e.pnl,1):''):(e.reason||'rejected')),col:COL.red,u,dur:q.dur};
+      if(u>1.6){const f=clamp((u-1.6)/0.4)*(1-clamp((u-3.1)/0.5));g.globalAlpha=f;text('✗ '+sym(e.pair),n.x,n.y-38,COL.red,16,800,'center');g.globalAlpha=1;}
+    }
+    else if(e.type==='buy'){
+      const ext=u<0.9?ease(u/0.9):1;const tip=tentacle(b,lerpPt(b,nodeEdge(b,n,26),ext),T+i,14,'#12803a','#39ff6a',0.6,3);
+      if(u>0.9){const f=ease((u-0.9)/0.7);const rr=lerp(60,28,f);g.save();g.shadowColor=COL.green;g.shadowBlur=22;g.strokeStyle=COL.green;g.lineWidth=4;g.beginPath();g.arc(n.x,n.y,rr,0,7);g.stroke();g.restore();
+        for(let k=0;k<3;k++){g.strokeStyle=`rgba(57,255,106,${.4*(1-f)})`;g.beginPath();g.arc(n.x,n.y,rr+8+k*7,0,7);g.stroke();}}
+      banner={t:'GRABBED',pair:e.pair,sub:'bought $'+(e.usd||5).toFixed(2)+(e.price?' @ '+fmtP(e.price):''),col:COL.green,u,dur:q.dur};
+    }
+    else if(e.type==='exit'){
+      const ext=u<0.9?1:1-ease((u-0.9)/0.9);tentacle(b,lerpPt(b,nodeEdge(b,n,26),ext),T+i,14,'#12803a','#39ff6a',0.6,3);
+      if(u>0.9&&u<2){const f=(u-0.9)/1.1;g.strokeStyle=`rgba(57,255,106,${1-f})`;g.lineWidth=4*(1-f)+1;g.beginPath();g.arc(n.x,n.y,26+f*60,0,7);g.stroke();}
+      const win=(e.pnl||0)>=0;banner={t:win?'SOLD':'SOLD',pair:e.pair,sub:(e.kind==='take'?'TAKE PROFIT ':e.kind==='time'?'TIME STOP ':'')+(e.pnl!=null?money(e.pnl,1):''),col:win?COL.green:COL.amber,u,dur:q.dur};
+    }
+    if(q.replay)text('↺ replay · '+(e.t?etClock(e.t):''),n.x,n.y+44+(e.type==='zap'?0:0),COL.dim,10,400,'center');
+  });
+
+  drawOctopus(look,act.length>0,N);
+  // banner (big, top of radar)
+  if(banner){const f=Math.min(1,banner.u/0.25)*(1-clamp((banner.u-(banner.dur-0.6))/0.6));
+    g.globalAlpha=f;const s='⚡ '+banner.t+' '+sym(banner.pair)+' — '+banner.sub;const w=Math.min(pw-30,tw(s,16,800)+30);
+    g.fillStyle='rgba(0,0,0,.82)';rrect(RC.x-w/2,py+22,w,30,5);g.fill();g.strokeStyle=banner.col;g.lineWidth=2;g.stroke();text(s.length>46?s.slice(0,46)+'…':s,RC.x,py+37,banner.col,16,800,'center');g.globalAlpha=1;}
+  if(flashAmt>0){g.fillStyle=`rgba(255,255,255,${flashAmt})`;g.fillRect(px,py,pw,ph);flashAmt=Math.max(0,flashAmt-0.08);}
+  // empty-state strip
+  if((DATA.status==='waiting'||DATA.status==='pending')&&!(PREVIEW||DATA.preview)){
+    g.fillStyle='rgba(0,0,0,.7)';g.fillRect(px,py+ph-26,pw,26);
+    text(DATA.status==='pending'?'Test starts 6:30 PM ET — radar shows the coins the bot will look at':'Waiting for the first scan (the bot decides every 15 min). Coins shown = the same universe rule.',RC.x,py+ph-13,COL.amber,11,700,'center');}
+  if(PREVIEW||DATA.preview){g.fillStyle='rgba(255,154,31,.95)';g.fillRect(px,py+ph-26,pw,26);text('PREVIEW — SAMPLE ZAP / GRAB ANIMATION · NOT REAL TRADES',RC.x,py+ph-13,'#000',12,800,'center');}
+  g.restore();
+}
+const lerpPt=(a,b,f)=>({x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f});
+function nodeEdge(b,n,r){const dx=n.x-b.x,dy=n.y-b.y,l=Math.hypot(dx,dy)||1;return {x:n.x-dx/l*r,y:n.y-dy/l*r};}
+function drawOctopus(look,active,N){
+  const cx=BODY.x,cy=BODY.y;
+  g.save();g.shadowColor=COL.purple;g.shadowBlur=active?38:22;
+  const gr=g.createRadialGradient(cx-8,cy-12,4,cx,cy,44);gr.addColorStop(0,'#e08aff');gr.addColorStop(.55,'#9a2be0');gr.addColorStop(1,'#4a0f86');
+  g.fillStyle=gr;g.beginPath();g.ellipse(cx,cy-4,38,34+Math.sin(T*2)*1.5,0,0,7);g.fill();g.restore();
+  let lx=0,ly=0;if(look){const dx=look.x-cx,dy=look.y-cy,l=Math.hypot(dx,dy)||1;lx=dx/l*3.2;ly=dy/l*3.2;}
+  for(const s of[-1,1]){g.fillStyle='#fff';g.beginPath();g.ellipse(cx+s*14,cy-8,8.5,10,0,0,7);g.fill();g.fillStyle=active?'#ff3b4e':'#000';g.beginPath();g.arc(cx+s*14+lx,cy-8+ly,4.2,0,7);g.fill();}
+  g.strokeStyle='#2a0a4d';g.lineWidth=2;g.beginPath();g.arc(cx,cy+6,9,.15*Math.PI,.85*Math.PI);g.stroke();
+}
+function drawNode(n,held,act){
+  const o=n.o,st=nodeSt[n.pair]||{mode:'idle'};
+  const zap=act.find(q=>q.e.pair===n.pair&&q.e.type==='zap'),u=zap?T-zap.start:-1;
+  const dead=(st.mode==='zapped')&&!(zap&&u<1.7);
+  const hidden=zap&&u>=1.7&&u<2.1;
+  const rad=held?24:19;
+  let x=n.x+(zap&&u>0.8&&u<1.7?(Math.random()-.5)*7:0),y=n.y+(zap&&u>0.8&&u<1.7?(Math.random()-.5)*7:0);
+  const chg=(o.p&&o.open24)?(o.p/o.open24-1)*100:(n.r.chg24??null);
+  const fl=(T-o.tick<0.7)?(1-(T-o.tick)/0.7):0;
+  const sweepHit=(()=>{let d=Math.abs(((T*0.9-n.a)%(Math.PI*2)+Math.PI*2)%(Math.PI*2));return d<0.5||d>Math.PI*2-0.12;})();
+  let ring=COL.cyan,fill='#07161b',glow=0;
+  if(held){ring=COL.green;fill='#06200f';glow=18;}
+  else if(dead){ring=COL.red;fill='#1e070a';glow=0;}
+  else if(st.mode==='ok'){ring='#22e5ff';glow=6;}
+  else ring='#1b8aa0';
+  if(sweepHit&&!dead){glow=Math.max(glow,16);}
+  g.save();
+  if(!hidden){
+    g.shadowColor=fl>0?(o.flashDir>0?COL.green:COL.red):ring;g.shadowBlur=glow+fl*16;
+    g.fillStyle=fill;g.beginPath();g.arc(x,y,rad,0,7);g.fill();g.lineWidth=held?4:2;g.strokeStyle=ring;g.stroke();g.shadowBlur=0;
+    // coin glyph
+    text(sym(n.pair).slice(0,4),x,y+1,dead?'#7a2a33':COL.white,rad>20?11:10,800,'center');
+    if(dead){g.strokeStyle=COL.red;g.lineWidth=3;g.beginPath();g.moveTo(x-rad*.7,y-rad*.7);g.lineTo(x+rad*.7,y+rad*.7);g.moveTo(x+rad*.7,y-rad*.7);g.lineTo(x-rad*.7,y+rad*.7);g.stroke();}
+    // label
+    const top=Math.abs(Math.cos(n.a))<0.2,right=Math.cos(n.a)>=0;
+    const tx=top?x:(right?x+rad+6:x-rad-6),al=top?'center':(right?'left':'right');
+    const ty=top?(Math.sin(n.a)<0?y-rad-34:y+rad+12):y-13;
+    const pc=fl>0?(o.flashDir>0?COL.green:COL.red):COL.white;
+    text(sym(n.pair),tx,ty,dead?COL.red:held?COL.green:COL.white,12.5,800,al);
+    text('$'+fmtP(o.p),tx,ty+13.5,o.p==null?COL.dim:pc,11,700,al);
+    if(dead)text((st.reason||'zapped').slice(0,15),tx,ty+27,COL.red,10,700,al);
+    else text(chg==null?(n.tag||''):(chg>=0?'+':'')+chg.toFixed(1)+'%  '+(held?'HELD':''),tx,ty+27,chg==null?COL.dim:chg>=0?COL.green:COL.red,10.5,400,al);
+    // sparkline (ticks / candles)
+    const arr=(o.cand&&o.cand.length>3)?o.cand.slice(-24):null;
+    if(arr&&!top){const mn=Math.min(...arr),mxv=Math.max(...arr),sx=right?tx:tx-44,sw=44;g.strokeStyle=dead?'#5a1a22':'#1d6a7a';g.lineWidth=1.2;g.beginPath();arr.forEach((v,i)=>{const px2=sx+sw*i/(arr.length-1),py2=ty+43-((v-mn)/((mxv-mn)||1))*11;i?g.lineTo(px2,py2):g.moveTo(px2,py2);});g.stroke();}
+  }
+  g.restore();
+}
+function drawPositions(x,y,w,h,c){
+  panel(x,y,w,h,'OPEN POSITIONS',`${c.rows.length}/${(DATA.test||{}).max_open||2} slots`,COL.grey);
+  const slots=(DATA.test||{}).max_open||2;
+  for(let i=0;i<slots;i++){const yy=y+36+i*30,p=c.rows[i];
+    if(!p){text('slot '+(i+1)+' open — bot decides every 15 min',x+10,yy,COL.dim,11);continue;}
+    const col=p.pnl>=0?COL.green:COL.red;
+    text(sym(p.pair),x+10,yy-6,COL.green,13,800);text('$'+fmtP(p.px),x+10,yy+8,COL.white,10.5,700);
+    text('in $'+fmtP(p.entry),x+112,yy-6,COL.grey,10.5);text('stop $'+fmtP(p.entry*0.85)+' · take $'+fmtP(p.entry*1.2),x+112,yy+8,COL.dim,10);
+    text(money(p.pnl,1),x+w-10,yy-6,col,14,800,'right');text((p.pct>=0?'+':'')+p.pct.toFixed(1)+'%',x+w-10,yy+8,col,10.5,700,'right');}
+}
+function drawReasons(x,y,w,h){
+  const kr=(DATA.kill_reasons||[]).slice(0,4),tot=(DATA.kill_reasons||[]).reduce((a,k)=>a+k.n,0);
+  panel(x,y,w,h,'ZAPPED — WHY',tot?'total '+tot:'none yet',COL.red);
+  if(!kr.length){text('no coin has been zapped yet',x+10,y+50,COL.dim,11);return;}
+  const mx=Math.max(...kr.map(k=>k.n)),cols=[COL.red,COL.orange,COL.magenta,COL.cyan];
+  kr.forEach((k,i)=>{const yy=y+32+i*17;text(k.r.slice(0,24),x+10,yy,COL.grey,10.5);text(String(k.n),x+w-10,yy,cols[i],11,800,'right');
+    g.fillStyle='#1a1a1a';g.fillRect(x+170,yy-4,w-210,8);g.fillStyle=cols[i];g.globalAlpha=.85;g.fillRect(x+170,yy-4,(w-210)*k.n/mx,8);g.globalAlpha=1;});
+}
+function drawLog(x,y,w,h){
+  panel(x,y,w,h,'BOT LOG — last 15','updated '+(DATA.updated_et||'').replace(/^\S+\s/,''),COL.grey);
+  const lines=(DATA.log||[]).slice(-15);
+  if(!lines.length){text(DATA.log_exists?'log is empty':'log file not created yet —',x+10,y+40,COL.amber,11.5,700);text('waiting for the first scan',x+10,y+58,COL.amber,11.5,700);
+    text('(bot runs every 15 min)',x+10,y+82,COL.dim,11);return;}
+  const lh=(h-34)/15;
+  lines.forEach((s,i)=>{const yy=y+30+i*lh+lh/2;let c='#9a9a9a';
+    if(/\b(zap|skip|kill|reject|fail|block|stop(ped)?[- ]?out|cancel)/i.test(s))c=COL.red;else if(/\b(buy|bought|fill|entry|grab)/i.test(s))c=COL.green;else if(/\b(sell|sold|exit|take|time[- ]?stop)/i.test(s))c=COL.amber;else if(/\bscan|check|candidate/i.test(s))c=COL.cyan;
+    text(s.replace(/^\d{4}-(\d\d)-(\d\d) (\d\d:\d\d) ET\s*\|?\s*/,'$1/$2 $3 ').replace(/\s*\|\s*/g,' ').replace(/-USDC?\b/g,'').slice(0,54),x+8,yy,c,10.8);});
+}
+function drawEquity(x,y,w,h,c){
+  panel(x,y,w,h,'EQUITY',money(c.eq),c.pl>=0?COL.green:COL.red);
+  const pts=(DATA.equity||[]).map(p=>({t:Date.parse(p.t),v:p.v})); const now=Date.now();
+  if(pts.length)pts.push({t:now,v:c.eq}); 
+  const cx0=x+10,cw=w-20,cy0=y+26,ch=h-40;
+  if(pts.length<2){text('equity line starts after the first balance read',x+10,y+h/2+6,COL.dim,10.5);return;}
+  const t0=pts[0].t,t1=Math.max(pts[pts.length-1].t,t0+60000);
+  const dev=Math.max(0.5,...pts.map(p=>Math.abs(p.v-c.stake)))*1.25,lo=c.stake-dev,hi=c.stake+dev;
+  const X=t=>cx0+cw*(t-t0)/(t1-t0),Y=v=>cy0+ch-(v-lo)/(hi-lo)*ch;
+  g.setLineDash([3,4]);g.strokeStyle='#555';g.beginPath();g.moveTo(cx0,Y(c.stake));g.lineTo(cx0+cw,Y(c.stake));g.stroke();g.setLineDash([]);
+  const col=c.pl>=0?COL.green:COL.red;g.strokeStyle=col;g.lineWidth=2;g.shadowColor=col;g.shadowBlur=6;g.beginPath();pts.forEach((p,i)=>i?g.lineTo(X(p.t),Y(p.v)):g.moveTo(X(p.t),Y(p.v)));g.stroke();g.shadowBlur=0;
+  const lp=pts[pts.length-1];g.fillStyle='#fff';g.beginPath();g.arc(X(lp.t),Y(lp.v),3,0,7);g.fill();
+}
+function render(t){
+  T=t; if(!DATA){g.setTransform(K,0,0,K,0,0);g.fillStyle='#000';g.fillRect(0,0,LW,LH);text('loading…',LW/2,LH/2,COL.grey,14,400,'center');return;}
+  g.setTransform(K,0,0,K,0,0);
+  const N=nodes(),c=calc();
+  drawBG();drawHeader(N);drawStats(c);drawRadar(N,c);
+  const y0=600,gap=8,lw=348,rx=12+lw+gap,rw=LW-12-rx;
+  drawLog(12,y0,lw,LH-y0-24);
+  drawPositions(rx,y0,rw,90,c); drawReasons(rx,y0+98,rw,92,c); drawEquity(rx,y0+196,rw,LH-y0-24-196,c);
+  const f=(DATA.rules||[]).map(r=>r[0]+' '+r[1]).slice(1,4).join('  ·  ');
+  text('v1 live · Coinbase public prices · read-only · no keys in this file',12,LH-11,'#3a3a3a',10);
+  text('Valentina · CoS',LW-12,LH-11,'#3a3a3a',10,400,'right');
+}
+window.render=render;
+function viewSize(){
+  const vv=window.visualViewport, iw=vv?vv.width:innerWidth, ih=vv?vv.height:innerHeight;
+  const cs=getComputedStyle(document.body);
+  const pt=parseFloat(cs.paddingTop)||0, pb=parseFloat(cs.paddingBottom)||0, pl=parseFloat(cs.paddingLeft)||0, pr=parseFloat(cs.paddingRight)||0;
+  return {w:Math.max(1,iw-pl-pr), h:Math.max(1,ih-pt-pb)};
+}
+function resize(){
+  if(CAPTURE){K=1.5;}else{const d=window.devicePixelRatio||1, v=viewSize(); K=Math.min(v.w/LW,v.h/LH)*d;}
+  cv.width=Math.round(LW*K);cv.height=Math.round(LH*K);
+  if(!CAPTURE){const d=window.devicePixelRatio||1; cv.style.width=Math.round(LW*K/d)+'px';cv.style.height=Math.round(LH*K/d)+'px';}
+}
+window.addEventListener('resize',resize);
+if(window.visualViewport) visualViewport.addEventListener('resize',resize);
+resize();
+window.__ready=document.fonts.load('800 16px "JetBrains Mono"').then(()=>document.fonts.load('400 16px "JetBrains Mono"')).catch(()=>{});
+window.__state=()=>({pairs:radarPairs(),prices:Object.fromEntries(radarPairs().map(p=>[p,(live[p]||{}).p])),cand:Object.fromEntries(radarPairs().map(p=>[p,((live[p]||{}).cand||[]).length]))});
+(async()=>{
+  if(!DATA)await pullData(); else applyData(DATA);   // inline data first (instant), then refresh
+  if(!CAPTURE){ pullData(); setInterval(pullData,60000); const t0=performance.now(); (function loop(now){render((now-t0)/1000);requestAnimationFrame(loop);})(t0); }
+  else { await window.__init; window.__loaded=true; }
+})();
+if(!CAPTURE && DATA) {/* applyData above started ws */}
+</script>
+</body>
+</html>
