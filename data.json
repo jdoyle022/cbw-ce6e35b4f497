@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "updated_iso": "2026-12-02T06:26:23.550Z",
- "updated_et": "12/2, 1:26 AM ET",
+ "updated_iso": "2026-12-02T06:40:13.341Z",
+ "updated_et": "12/2, 1:40 AM ET",
  "status": "live",
  "status_text": "LIVE",
  "log_exists": true,
- "log_events": 30,
+ "log_events": 31,
  "demo": false,
  "test": {
   "start_iso": "2026-12-01T23:30:00Z",
@@ -19,8 +19,8 @@
  },
  "account": {
   "cash_usd": 25.19,
-  "balance_as_of_iso": "2026-12-02T06:26:23.261Z",
-  "balance_as_of_et": "12/2, 1:26 AM ET",
+  "balance_as_of_iso": "2026-12-02T06:40:12.934Z",
+  "balance_as_of_et": "12/2, 1:40 AM ET",
   "has_snapshot": true
  },
  "positions": [],
@@ -31,15 +31,15 @@
   "unrealized_at_build": 0
  },
  "counters": {
-  "scanned": 30,
+  "scanned": 31,
   "bought": 0,
-  "zapped": 23,
+  "zapped": 24,
   "exits": 0
  },
  "kill_reasons": [
   {
    "r": "other",
-   "n": 19
+   "n": 20
   },
   {
    "r": "outside universe",
@@ -56,76 +56,76 @@
  ],
  "radar": [
   {
-   "pair": "DOGE-USD",
-   "tag": "LOG",
-   "chg24": 0.37,
-   "vol24": 5613352
-  },
-  {
    "pair": "USELESS-USD",
    "tag": "LOG",
-   "chg24": -0.41,
-   "vol24": 3700550
+   "chg24": 0.75,
+   "vol24": 3667589
+  },
+  {
+   "pair": "DOGE-USD",
+   "tag": "LOG",
+   "chg24": 0.46,
+   "vol24": 5685414
   },
   {
    "pair": "XRP-USD",
    "tag": "LOG",
-   "chg24": -0.51,
-   "vol24": 47246140
+   "chg24": -0.36,
+   "vol24": 47133776
   },
   {
    "pair": "PEPE-USD",
    "tag": "LOG",
-   "chg24": -7.77,
-   "vol24": 3334951
+   "chg24": -6.78,
+   "vol24": 3286926
   },
   {
    "pair": "PEARL-USD",
    "tag": "LOG",
-   "chg24": -2.6,
-   "vol24": 1012185
+   "chg24": -1.59,
+   "vol24": 1013268
   },
   {
    "pair": "CARD-USD",
    "tag": "LOG",
    "chg24": 1.22,
-   "vol24": 42106
+   "vol24": 41369
   },
   {
    "pair": "FIGHT-USD",
    "tag": "MOVER",
-   "chg24": 77.23,
-   "vol24": 13705801
+   "chg24": 83,
+   "vol24": 13583500
   },
   {
    "pair": "RITUAL-USD",
    "tag": "WATCH",
-   "chg24": 322.05,
-   "vol24": 1548751
+   "chg24": 393.56,
+   "vol24": 1914647
   },
   {
    "pair": "EUL-USD",
    "tag": "WATCH",
-   "chg24": -11.45,
-   "vol24": 2194047
+   "chg24": -9.95,
+   "vol24": 2100121
   },
   {
-   "pair": "MON-USD",
+   "pair": "BERA-USD",
    "tag": "WATCH",
-   "chg24": -5.32,
-   "vol24": 3597530
+   "chg24": -6.25,
+   "vol24": 1034229
   },
   {
    "pair": "WLFI-USD",
    "tag": "WATCH",
-   "chg24": 4.81,
-   "vol24": 4636519
+   "chg24": 5.67,
+   "vol24": 4612627
   },
   {
-   "pair": "ZEC-USD",
+   "pair": "VVV-USD",
    "tag": "WATCH",
-   "chg24": -4.8,
-   "vol24": 134033269
+   "chg24": -4.88,
+   "vol24": 4418822
   }
  ],
  "events": [
@@ -361,6 +361,14 @@
    "pair": "DOGE-USD",
    "reason": "other",
    "detail": "top mover 0.4%, vol $5.7M, fails +15%/$20M filter"
+  },
+  {
+   "id": "L61:USELESS-USD",
+   "t": "2026-12-02T06:40:00.000Z",
+   "type": "zap",
+   "pair": "USELESS-USD",
+   "reason": "other",
+   "detail": "top mover 0.7%, vol $3.7M, fails +15%/$20M filter"
   }
  ],
  "equity": [
@@ -442,8 +450,6 @@
   }
  ],
  "log": [
-  "2026-12-01 23:36 ET | RUN | - | new-listing diff incomplete: connector gives no cursor, output trunc",
-  "2026-12-01 23:52 ET | SKIP | USELESS-USD | top mover 1.1%, vol $3.9M, fails +15%/$20M filter",
   "2026-12-01 23:52 ET | RUN | - | new-listing diff incomplete: connector gives no cursor, output trunc",
   "2026-12-02 00:09 ET | SKIP | USELESS-USD | top mover 1.0%, vol $3.9M, fails +15%/$20M filter",
   "2026-12-02 00:09 ET | RUN | - | new-listing diff incomplete: connector gives no cursor, output trunc",
@@ -456,7 +462,9 @@
   "2026-12-02 01:08 ET | SKIP | USELESS-USD | top mover 0.8%, vol $3.8M, fails +15%/$20M filter",
   "2026-12-02 01:08 ET | RUN | - | new-listing diff incomplete: connector gives no cursor, output trunc",
   "2026-12-02 01:26 ET | SKIP | DOGE-USD | top mover 0.4%, vol $5.7M, fails +15%/$20M filter",
-  "2026-12-02 01:26 ET | RUN | - | new-listing diff incomplete: connector gives no cursor, output trunc"
+  "2026-12-02 01:26 ET | RUN | - | new-listing diff incomplete: connector gives no cursor, output trunc",
+  "2026-12-02 01:40 ET | SKIP | USELESS-USD | top mover 0.7%, vol $3.7M, fails +15%/$20M filter",
+  "2026-12-02 01:40 ET | RUN | - | new-listing diff incomplete: connector gives no cursor, output trunc"
  ],
  "rules": [
   [
