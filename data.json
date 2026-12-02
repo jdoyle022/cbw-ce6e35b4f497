@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "updated_iso": "2026-12-02T01:04:19.695Z",
- "updated_et": "12/1, 8:04 PM ET",
+ "updated_iso": "2026-12-02T01:23:08.023Z",
+ "updated_et": "12/1, 8:23 PM ET",
  "status": "live",
  "status_text": "LIVE",
  "log_exists": true,
@@ -19,8 +19,8 @@
  },
  "account": {
   "cash_usd": 25.19,
-  "balance_as_of_iso": "2026-12-02T01:04:19.461Z",
-  "balance_as_of_et": "12/1, 8:04 PM ET",
+  "balance_as_of_iso": "2026-12-02T01:23:07.706Z",
+  "balance_as_of_et": "12/1, 8:23 PM ET",
   "has_snapshot": true
  },
  "positions": [],
@@ -54,74 +54,74 @@
   {
    "pair": "USELESS-USD",
    "tag": "LOG",
-   "chg24": 11.92,
-   "vol24": 4307560
+   "chg24": 11.79,
+   "vol24": 4337217
   },
   {
    "pair": "PEARL-USD",
    "tag": "LOG",
-   "chg24": 4.58,
-   "vol24": 766447
+   "chg24": 2.61,
+   "vol24": 759934
   },
   {
    "pair": "CARD-USD",
    "tag": "LOG",
-   "chg24": 2.08,
-   "vol24": 87418
+   "chg24": 2.18,
+   "vol24": 85083
   },
   {
    "pair": "FIGHT-USD",
    "tag": "MOVER",
-   "chg24": 34.73,
-   "vol24": 14177232
+   "chg24": 41.68,
+   "vol24": 14165959
   },
   {
    "pair": "HONEY-USD",
    "tag": "WATCH",
-   "chg24": -17.23,
-   "vol24": 1270072
-  },
-  {
-   "pair": "WLFI-USD",
-   "tag": "WATCH",
-   "chg24": 14.01,
-   "vol24": 5778390
+   "chg24": -13.46,
+   "vol24": 1246107
   },
   {
    "pair": "TRUMP-USD",
    "tag": "WATCH",
-   "chg24": 12.86,
-   "vol24": 12797266
+   "chg24": 11.93,
+   "vol24": 12729763
   },
   {
-   "pair": "PEPE-USD",
+   "pair": "WLFI-USD",
    "tag": "WATCH",
-   "chg24": -3.64,
-   "vol24": 4782998
+   "chg24": 9.98,
+   "vol24": 5642725
+  },
+  {
+   "pair": "EUL-USD",
+   "tag": "WATCH",
+   "chg24": 8.27,
+   "vol24": 2428334
   },
   {
    "pair": "MON-USD",
    "tag": "WATCH",
-   "chg24": -3.18,
-   "vol24": 3424978
+   "chg24": -3.82,
+   "vol24": 3386172
   },
   {
-   "pair": "PUMP-USD",
+   "pair": "PEPE-USD",
    "tag": "WATCH",
-   "chg24": 3.11,
-   "vol24": 2561282
+   "chg24": -3.63,
+   "vol24": 4842182
   },
   {
-   "pair": "QNT-USD",
+   "pair": "DRV-USD",
    "tag": "WATCH",
-   "chg24": 3.07,
-   "vol24": 3112772
+   "chg24": 3.03,
+   "vol24": 2284696
   },
   {
-   "pair": "VVV-USD",
+   "pair": "LINK-USD",
    "tag": "WATCH",
-   "chg24": 2.95,
-   "vol24": 8776428
+   "chg24": -2.74,
+   "vol24": 7897353
   }
  ],
  "events": [
@@ -190,6 +190,10 @@
   },
   {
    "t": "2026-12-02T00:53:56.574Z",
+   "v": 25.19
+  },
+  {
+   "t": "2026-12-02T01:23:08.023Z",
    "v": 25.19
   }
  ],
