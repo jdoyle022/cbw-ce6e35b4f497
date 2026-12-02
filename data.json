@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "updated_iso": "2026-12-02T21:55:41.016Z",
- "updated_et": "12/2, 4:55 PM ET",
+ "updated_iso": "2026-12-02T22:10:10.318Z",
+ "updated_et": "12/2, 5:10 PM ET",
  "status": "live",
  "status_text": "LIVE",
  "log_exists": true,
- "log_events": 190,
+ "log_events": 193,
  "demo": false,
  "test": {
   "start_iso": "2026-12-01T23:30:00Z",
@@ -19,8 +19,8 @@
  },
  "account": {
   "cash_usd": 25.19,
-  "balance_as_of_iso": "2026-12-02T21:55:40.706Z",
-  "balance_as_of_et": "12/2, 4:55 PM ET",
+  "balance_as_of_iso": "2026-12-02T22:10:10.027Z",
+  "balance_as_of_et": "12/2, 5:10 PM ET",
   "has_snapshot": true
  },
  "positions": [],
@@ -31,15 +31,15 @@
   "unrealized_at_build": 0
  },
  "counters": {
-  "scanned": 190,
+  "scanned": 193,
   "bought": 0,
-  "zapped": 183,
+  "zapped": 186,
   "exits": 0
  },
  "kill_reasons": [
   {
    "r": "other",
-   "n": 179
+   "n": 182
   },
   {
    "r": "outside universe",
@@ -58,101 +58,77 @@
   {
    "pair": "RITUAL-USD",
    "tag": "LOG",
-   "chg24": 1032.68,
-   "vol24": 11866836
+   "chg24": 1019.37,
+   "vol24": 11902188
   },
   {
    "pair": "PEARL-USD",
    "tag": "LOG",
-   "chg24": -7.19,
-   "vol24": 860843
+   "chg24": -6.36,
+   "vol24": 843501
   },
   {
    "pair": "CARD-USD",
    "tag": "LOG",
-   "chg24": -1.31,
-   "vol24": 113386
+   "chg24": -0.61,
+   "vol24": 111767
   },
   {
    "pair": "FIGHT-USD",
    "tag": "LOG",
-   "chg24": 10.04,
-   "vol24": 10830036
+   "chg24": 7.01,
+   "vol24": 10687730
   },
   {
    "pair": "MON-USD",
    "tag": "LOG",
-   "chg24": 1.61,
-   "vol24": 7791255
+   "chg24": 2.23,
+   "vol24": 7877876
   },
   {
    "pair": "USELESS-USD",
    "tag": "LOG",
-   "chg24": 6.87,
-   "vol24": 3861932
+   "chg24": 6.55,
+   "vol24": 3844631
   },
   {
    "pair": "DOGE-USD",
    "tag": "LOG",
-   "chg24": -1,
-   "vol24": 5367552
+   "chg24": -0.99,
+   "vol24": 5410223
   },
   {
    "pair": "XRP-USD",
    "tag": "LOG",
-   "chg24": -2.56,
-   "vol24": 41738579
+   "chg24": -2.32,
+   "vol24": 41292773
   },
   {
    "pair": "PEPE-USD",
    "tag": "LOG",
-   "chg24": -3.43,
-   "vol24": 3331680
-  },
-  {
-   "pair": "APE-USD",
-   "tag": "WATCH",
-   "chg24": -18.25,
-   "vol24": 2747862
+   "chg24": -3.42,
+   "vol24": 3351156
   },
   {
    "pair": "BILL-USD",
    "tag": "WATCH",
-   "chg24": 14.87,
-   "vol24": 1305646
+   "chg24": 19.21,
+   "vol24": 1360910
+  },
+  {
+   "pair": "APE-USD",
+   "tag": "WATCH",
+   "chg24": -17.37,
+   "vol24": 2776637
   },
   {
    "pair": "EUL-USD",
    "tag": "WATCH",
-   "chg24": -12.43,
-   "vol24": 1301136
+   "chg24": -12.2,
+   "vol24": 1294305
   }
  ],
  "events": [
-  {
-   "id": "L216:PEARL-USD",
-   "t": "2026-12-02T17:18:00.000Z",
-   "type": "zap",
-   "pair": "PEARL-USD",
-   "reason": "other",
-   "detail": "seasoning <24h (17.4h)"
-  },
-  {
-   "id": "L217:RITUAL-USD",
-   "t": "2026-12-02T17:18:00.000Z",
-   "type": "zap",
-   "pair": "RITUAL-USD",
-   "reason": "other",
-   "detail": "+912.5%, vol $10.3M, fails $20M floor"
-  },
-  {
-   "id": "L218:FIGHT-USD",
-   "t": "2026-12-02T17:18:00.000Z",
-   "type": "zap",
-   "pair": "FIGHT-USD",
-   "reason": "other",
-   "detail": "+40.4%, vol $11.2M, fails $20M floor"
-  },
   {
    "id": "L220:CARD-USD",
    "t": "2026-12-02T17:40:00.000Z",
@@ -608,6 +584,30 @@
    "pair": "RITUAL-USD",
    "reason": "other",
    "detail": "+1029.7%, vol $11.8M, fails $20M floor"
+  },
+  {
+   "id": "L295:CARD-USD",
+   "t": "2026-12-02T22:10:00.000Z",
+   "type": "zap",
+   "pair": "CARD-USD",
+   "reason": "other",
+   "detail": "seasoning <24h (22.3h)"
+  },
+  {
+   "id": "L296:PEARL-USD",
+   "t": "2026-12-02T22:10:00.000Z",
+   "type": "zap",
+   "pair": "PEARL-USD",
+   "reason": "other",
+   "detail": "seasoning <24h (22.3h)"
+  },
+  {
+   "id": "L297:RITUAL-USD",
+   "t": "2026-12-02T22:10:00.000Z",
+   "type": "zap",
+   "pair": "RITUAL-USD",
+   "reason": "other",
+   "detail": "+1048.9%, vol $12.1M, fails $20M floor"
   }
  ],
  "equity": [
@@ -845,10 +845,6 @@
   }
  ],
  "log": [
-  "2026-12-02 16:11 ET | SKIP | PEARL-USD | seasoning <24h (21.3h)",
-  "2026-12-02 16:11 ET | SKIP | RITUAL-USD | +1108%, vol $12.5M, fails $20M floor",
-  "2026-12-02 16:11 ET | RUN | - | public list ~404 pairs, new listings 2 (seasoned 0), movers 1 checke",
-  "2026-12-02 16:25 ET | SKIP | CARD-USD | seasoning <24h (21.5h)",
   "2026-12-02 16:25 ET | SKIP | PEARL-USD | seasoning <24h (21.5h)",
   "2026-12-02 16:25 ET | SKIP | RITUAL-USD | +1089%, vol $12.4M, fails $20M floor",
   "2026-12-02 16:25 ET | RUN | - | public list ~404 pairs, new listings 2 (seasoned 0), movers 1 checke",
@@ -859,7 +855,11 @@
   "2026-12-02 16:55 ET | SKIP | CARD-USD | seasoning <24h (22h)",
   "2026-12-02 16:55 ET | SKIP | PEARL-USD | seasoning <24h (22h)",
   "2026-12-02 16:55 ET | SKIP | RITUAL-USD | +1029.7%, vol $11.8M, fails $20M floor",
-  "2026-12-02 16:55 ET | RUN | - | public list ~404 pairs, new listings 2 (seasoned 0), movers 1 checke"
+  "2026-12-02 16:55 ET | RUN | - | public list ~404 pairs, new listings 2 (seasoned 0), movers 1 checke",
+  "2026-12-02 17:10 ET | SKIP | CARD-USD | seasoning <24h (22.3h)",
+  "2026-12-02 17:10 ET | SKIP | PEARL-USD | seasoning <24h (22.3h)",
+  "2026-12-02 17:10 ET | SKIP | RITUAL-USD | +1048.9%, vol $12.1M, fails $20M floor",
+  "2026-12-02 17:10 ET | RUN | - | public list ~404 pairs, new listings 2 (seasoned 0), movers 1 checke"
  ],
  "rules": [
   [
