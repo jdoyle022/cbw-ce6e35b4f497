@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "updated_iso": "2026-12-02T01:38:52.857Z",
- "updated_et": "12/1, 8:38 PM ET",
+ "updated_iso": "2026-12-02T01:49:45.654Z",
+ "updated_et": "12/1, 8:49 PM ET",
  "status": "live",
  "status_text": "LIVE",
  "log_exists": true,
- "log_events": 6,
+ "log_events": 10,
  "demo": false,
  "test": {
   "start_iso": "2026-12-01T23:30:00Z",
@@ -19,8 +19,8 @@
  },
  "account": {
   "cash_usd": 25.19,
-  "balance_as_of_iso": "2026-12-02T01:38:52.594Z",
-  "balance_as_of_et": "12/1, 8:38 PM ET",
+  "balance_as_of_iso": "2026-12-02T01:49:45.374Z",
+  "balance_as_of_et": "12/1, 8:49 PM ET",
   "has_snapshot": true
  },
  "positions": [],
@@ -31,12 +31,16 @@
   "unrealized_at_build": 0
  },
  "counters": {
-  "scanned": 6,
+  "scanned": 10,
   "bought": 0,
-  "zapped": 3,
+  "zapped": 5,
   "exits": 0
  },
  "kill_reasons": [
+  {
+   "r": "outside universe",
+   "n": 2
+  },
   {
    "r": "not a spot pair",
    "n": 1
@@ -46,82 +50,82 @@
    "n": 1
   },
   {
-   "r": "outside universe",
+   "r": "other",
    "n": 1
   }
  ],
  "radar": [
   {
+   "pair": "PEPE-USD",
+   "tag": "LOG",
+   "chg24": -3.91,
+   "vol24": 4809724
+  },
+  {
    "pair": "USELESS-USD",
    "tag": "LOG",
-   "chg24": 12.32,
-   "vol24": 4357344
+   "chg24": 11.81,
+   "vol24": 4351480
   },
   {
    "pair": "PEARL-USD",
    "tag": "LOG",
-   "chg24": 1.08,
-   "vol24": 762044
+   "chg24": 1.9,
+   "vol24": 766314
   },
   {
    "pair": "CARD-USD",
    "tag": "LOG",
-   "chg24": 2.24,
-   "vol24": 84648
+   "chg24": 2.14,
+   "vol24": 84629
   },
   {
    "pair": "FIGHT-USD",
    "tag": "MOVER",
-   "chg24": 46.02,
-   "vol24": 14529956
+   "chg24": 39.96,
+   "vol24": 13791451
   },
   {
    "pair": "HONEY-USD",
    "tag": "WATCH",
-   "chg24": -12.78,
-   "vol24": 1237616
+   "chg24": -11.64,
+   "vol24": 1204619
   },
   {
    "pair": "TRUMP-USD",
    "tag": "WATCH",
-   "chg24": 10.83,
-   "vol24": 12640396
-  },
-  {
-   "pair": "EUL-USD",
-   "tag": "WATCH",
-   "chg24": 10.75,
-   "vol24": 2529919
+   "chg24": 10.94,
+   "vol24": 12614147
   },
   {
    "pair": "WLFI-USD",
    "tag": "WATCH",
-   "chg24": 9.01,
-   "vol24": 5764749
+   "chg24": 7.64,
+   "vol24": 5563517
+  },
+  {
+   "pair": "EUL-USD",
+   "tag": "WATCH",
+   "chg24": 5.95,
+   "vol24": 2398566
   },
   {
    "pair": "MON-USD",
    "tag": "WATCH",
-   "chg24": -4.41,
-   "vol24": 3382895
-  },
-  {
-   "pair": "PEPE-USD",
-   "tag": "WATCH",
-   "chg24": -3.64,
-   "vol24": 4816236
+   "chg24": -3.83,
+   "vol24": 3353249
   },
   {
    "pair": "LINK-USD",
    "tag": "WATCH",
-   "chg24": -2.72,
-   "vol24": 7894693
+   "chg24": -2.58,
+   "vol24": 7851819
   },
   {
    "pair": "PUMP-USD",
    "tag": "WATCH",
-   "chg24": 2.61,
-   "vol24": 2496910
+   "chg24": 2.57,
+   "vol24": 2468375
   }
  ],
  "events": [
@@ -169,6 +173,36 @@
    "pair": "USELESS-USD",
    "reason": "outside universe",
    "detail": "move under +15% threshold and not newly listed"
+  },
+  {
+   "id": "L10:USELESS-USD",
+   "t": "2026-12-02T01:49:00.000Z",
+   "type": "scan",
+   "pair": "USELESS-USD",
+   "detail": "top 24h mover +11.8%, vol $4.4M"
+  },
+  {
+   "id": "L11:USELESS-USD",
+   "t": "2026-12-02T01:49:00.000Z",
+   "type": "zap",
+   "pair": "USELESS-USD",
+   "reason": "other",
+   "detail": "under +15% move and under $5M volume"
+  },
+  {
+   "id": "L12:PEPE-USD",
+   "t": "2026-12-02T01:49:00.000Z",
+   "type": "scan",
+   "pair": "PEPE-USD",
+   "detail": "liquid alt, 24h -3.9%"
+  },
+  {
+   "id": "L13:PEPE-USD",
+   "t": "2026-12-02T01:49:00.000Z",
+   "type": "zap",
+   "pair": "PEPE-USD",
+   "reason": "outside universe",
+   "detail": "no +15% move, not newly listed"
   }
  ],
  "equity": [
@@ -208,7 +242,12 @@
   "2026-12-01 18:55 ET | SCAN | PEARL-USD | listed Nov 13 (new within 30d)",
   "2026-12-01 18:55 ET | SKIP | PEARL-USD | not supported for trading on this domain (onchain/DEX)",
   "2026-12-01 18:55 ET | SCAN | USELESS-USD | top 24h mover, +10.3%, vol $46.9M",
-  "2026-12-01 18:55 ET | SKIP | USELESS-USD | move under +15% threshold and not newly listed"
+  "2026-12-01 18:55 ET | SKIP | USELESS-USD | move under +15% threshold and not newly listed",
+  "2026-12-01 20:49 ET | SCAN | USELESS-USD | top 24h mover +11.8%, vol $4.4M",
+  "2026-12-01 20:49 ET | SKIP | USELESS-USD | under +15% move and under $5M volume",
+  "2026-12-01 20:49 ET | SCAN | PEPE-USD | liquid alt, 24h -3.9%",
+  "2026-12-01 20:49 ET | SKIP | PEPE-USD | no +15% move, not newly listed",
+  "2026-12-01 20:49 ET | RUN | - | scanned 50 candidates (top by volume; no new-listing feed in paged l"
  ],
  "rules": [
   [
