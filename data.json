@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "updated_iso": "2026-12-03T16:38:39.718Z",
- "updated_et": "12/3, 11:38 AM ET",
+ "updated_iso": "2026-12-03T16:49:28.821Z",
+ "updated_et": "12/3, 11:49 AM ET",
  "status": "live",
  "status_text": "LIVE",
  "log_exists": true,
- "log_events": 432,
+ "log_events": 436,
  "demo": false,
  "test": {
   "start_iso": "2026-12-01T23:30:00Z",
@@ -19,8 +19,8 @@
  },
  "account": {
   "cash_usd": 25.19,
-  "balance_as_of_iso": "2026-12-03T16:38:39.429Z",
-  "balance_as_of_et": "12/3, 11:38 AM ET",
+  "balance_as_of_iso": "2026-12-03T16:49:28.526Z",
+  "balance_as_of_et": "12/3, 11:49 AM ET",
   "has_snapshot": true
  },
  "positions": [],
@@ -31,15 +31,15 @@
   "unrealized_at_build": 0
  },
  "counters": {
-  "scanned": 432,
+  "scanned": 436,
   "bought": 0,
-  "zapped": 286,
+  "zapped": 288,
   "exits": 0
  },
  "kill_reasons": [
   {
    "r": "other",
-   "n": 275
+   "n": 277
   },
   {
    "r": "not a spot pair",
@@ -60,109 +60,79 @@
  ],
  "radar": [
   {
-   "pair": "ZEC-USD",
-   "tag": "LOG",
-   "chg24": 15.3,
-   "vol24": 313380269
-  },
-  {
    "pair": "ALGO-USD",
    "tag": "LOG",
-   "chg24": 24.52,
-   "vol24": 10420261
+   "chg24": 24.21,
+   "vol24": 10546558
   },
   {
    "pair": "STRK-USD",
    "tag": "LOG",
-   "chg24": 33.93,
-   "vol24": 10261095
+   "chg24": 31.55,
+   "vol24": 10372982
   },
   {
    "pair": "PEARL-USD",
    "tag": "LOG",
-   "chg24": -6.94,
-   "vol24": 3616883
+   "chg24": -6.7,
+   "vol24": 3636955
   },
   {
    "pair": "CARD-USD",
    "tag": "LOG",
    "chg24": -12.54,
-   "vol24": 395337
+   "vol24": 396108
+  },
+  {
+   "pair": "ZEC-USD",
+   "tag": "LOG",
+   "chg24": 12.63,
+   "vol24": 312151641
   },
   {
    "pair": "RITUAL-USD",
    "tag": "LOG",
-   "chg24": -8.23,
-   "vol24": 2381505
+   "chg24": -10.17,
+   "vol24": 2350990
   },
   {
    "pair": "FIGHT-USD",
    "tag": "LOG",
-   "chg24": -13.61,
-   "vol24": 7033739
+   "chg24": -14.49,
+   "vol24": 7038086
   },
   {
    "pair": "MON-USD",
    "tag": "LOG",
-   "chg24": 0.86,
-   "vol24": 5079830
+   "chg24": -2.34,
+   "vol24": 5078016
   },
   {
    "pair": "USELESS-USD",
    "tag": "LOG",
-   "chg24": -2.89,
-   "vol24": 5417753
+   "chg24": -5.4,
+   "vol24": 5413007
   },
   {
    "pair": "DOGE-USD",
    "tag": "LOG",
-   "chg24": -3.89,
-   "vol24": 10520585
+   "chg24": -5,
+   "vol24": 10507776
   },
   {
    "pair": "XRP-USD",
    "tag": "LOG",
-   "chg24": -5.21,
-   "vol24": 173204255
+   "chg24": -6.34,
+   "vol24": 172538832
   },
   {
    "pair": "PEPE-USD",
    "tag": "LOG",
-   "chg24": -1.17,
-   "vol24": 6304022
+   "chg24": -3.17,
+   "vol24": 6166657
   }
  ],
  "events": [
-  {
-   "id": "L540:ALGO-USD",
-   "t": "2026-12-03T13:47:00.000Z",
-   "type": "zap",
-   "pair": "ALGO-USD",
-   "reason": "other",
-   "detail": "+28.9%, vol $7.8M, fails $20M floor"
-  },
-  {
-   "id": "L542:CARD-USD",
-   "t": "2026-12-03T14:10:00.000Z",
-   "type": "scan",
-   "pair": "CARD-USD",
-   "detail": "seasoned new listing, needs research check"
-  },
-  {
-   "id": "L543:PEARL-USD",
-   "t": "2026-12-03T14:10:00.000Z",
-   "type": "scan",
-   "pair": "PEARL-USD",
-   "detail": "seasoned new listing, needs research check"
-  },
-  {
-   "id": "L544:STRK-USD",
-   "t": "2026-12-03T14:10:00.000Z",
-   "type": "zap",
-   "pair": "STRK-USD",
-   "reason": "other",
-   "detail": "+40.5%, vol $7.8M, fails $20M floor"
-  },
   {
    "id": "L545:ALGO-USD",
    "t": "2026-12-03T14:10:00.000Z",
@@ -585,6 +555,36 @@
    "pair": "ZEC-USD",
    "reason": "other",
    "detail": "live 24h move no longer >= +15% (stats last/open ~14.7%; ticker last $907.35 vs "
+  },
+  {
+   "id": "L614:CARD-USD",
+   "t": "2026-12-03T16:49:00.000Z",
+   "type": "scan",
+   "pair": "CARD-USD",
+   "detail": "seasoned new listing, needs research check"
+  },
+  {
+   "id": "L615:PEARL-USD",
+   "t": "2026-12-03T16:49:00.000Z",
+   "type": "scan",
+   "pair": "PEARL-USD",
+   "detail": "seasoned new listing, needs research check"
+  },
+  {
+   "id": "L616:STRK-USD",
+   "t": "2026-12-03T16:49:00.000Z",
+   "type": "zap",
+   "pair": "STRK-USD",
+   "reason": "other",
+   "detail": "+32%, vol $10.4M, fails $20M floor"
+  },
+  {
+   "id": "L617:ALGO-USD",
+   "t": "2026-12-03T16:49:00.000Z",
+   "type": "zap",
+   "pair": "ALGO-USD",
+   "reason": "other",
+   "detail": "+24.9%, vol $10.5M, fails $20M floor"
   }
  ],
  "equity": [
@@ -1006,11 +1006,6 @@
   }
  ],
  "log": [
-  "2026-12-03 11:35 ET | SCAN | CARD-USD | seasoned new listing, needs research check",
-  "2026-12-03 11:35 ET | SCAN | PEARL-USD | seasoned new listing, needs research check",
-  "2026-12-03 11:35 ET | SKIP | STRK-USD | +33.5%, vol $10.2M, fails $20M floor",
-  "2026-12-03 11:35 ET | SKIP | ALGO-USD | +26.4%, vol $10.5M, fails $20M floor",
-  "2026-12-03 11:35 ET | SCAN | ZEC-USD | +15.2%, vol $312.5M passes filter, needs research check",
   "2026-12-03 11:35 ET | RUN | - | public list ~404 pairs, new listings 2 (seasoned 2), movers 3 checke",
   "2026-12-03 11:38 ET | SCAN | CARD-USD | seasoned new listing (~40.7h); product_type EQUITY reconfirm",
   "2026-12-03 11:38 ET | SKIP | CARD-USD | product type EQUITY, not a spot pair; no resting stop possib",
@@ -1020,7 +1015,12 @@
   "2026-12-03 11:38 ET | SKIP | ALGO-USD | +25.5%, vol $10.4M, fails $20M floor",
   "2026-12-03 11:38 ET | SCAN | ZEC-USD | SPOT USD, online, not limit-only; 11:35 script +15.2% vol $31",
   "2026-12-03 11:38 ET | SKIP | ZEC-USD | live 24h move no longer >= +15% (stats last/open ~14.7%; tick",
-  "2026-12-03 11:38 ET | RUN | - | public list 404 pairs, new listings 2 (seasoned 2), movers 3 checked"
+  "2026-12-03 11:38 ET | RUN | - | public list 404 pairs, new listings 2 (seasoned 2), movers 3 checked",
+  "2026-12-03 11:49 ET | SCAN | CARD-USD | seasoned new listing, needs research check",
+  "2026-12-03 11:49 ET | SCAN | PEARL-USD | seasoned new listing, needs research check",
+  "2026-12-03 11:49 ET | SKIP | STRK-USD | +32%, vol $10.4M, fails $20M floor",
+  "2026-12-03 11:49 ET | SKIP | ALGO-USD | +24.9%, vol $10.5M, fails $20M floor",
+  "2026-12-03 11:49 ET | RUN | - | public list ~404 pairs, new listings 2 (seasoned 2), movers 2 checke"
  ],
  "rules": [
   [
