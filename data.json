@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "updated_iso": "2026-12-04T00:55:50.642Z",
- "updated_et": "12/3, 7:55 PM ET",
+ "updated_iso": "2026-12-04T01:10:33.318Z",
+ "updated_et": "12/3, 8:10 PM ET",
  "status": "live",
  "status_text": "LIVE",
  "log_exists": true,
- "log_events": 544,
+ "log_events": 547,
  "demo": false,
  "test": {
   "start_iso": "2026-12-01T23:30:00Z",
@@ -19,8 +19,8 @@
  },
  "account": {
   "cash_usd": 20.21,
-  "balance_as_of_iso": "2026-12-04T00:55:50.138Z",
-  "balance_as_of_et": "12/3, 7:55 PM ET",
+  "balance_as_of_iso": "2026-12-04T01:10:32.967Z",
+  "balance_as_of_et": "12/3, 8:10 PM ET",
   "has_snapshot": true
  },
  "positions": [
@@ -29,26 +29,26 @@
    "size": 0.00537056,
    "entry": 14,
    "cost": 0.0752,
-   "price_at_build": 948.72,
+   "price_at_build": 965.06,
    "opened_iso": "2026-12-03T19:05:00.000Z"
   }
  ],
  "pl": {
-  "equity": 25.3052,
-  "total": 0.1152,
+  "equity": 25.3929,
+  "total": 0.2029,
   "realized": -4.9048,
-  "unrealized_at_build": 5.02
+  "unrealized_at_build": 5.1077
  },
  "counters": {
-  "scanned": 541,
+  "scanned": 544,
   "bought": 1,
-  "zapped": 377,
+  "zapped": 380,
   "exits": 2
  },
  "kill_reasons": [
   {
    "r": "other",
-   "n": 364
+   "n": 367
   },
   {
    "r": "not a spot pair",
@@ -75,101 +75,77 @@
   {
    "pair": "ZEC-USD",
    "tag": "HELD",
-   "chg24": 22.86,
-   "vol24": 455513800
+   "chg24": 25.53,
+   "vol24": 466951847
   },
   {
    "pair": "ALGO-USD",
    "tag": "LOG",
-   "chg24": 20.82,
-   "vol24": 11610896
+   "chg24": 25.72,
+   "vol24": 12197002
   },
   {
    "pair": "STRK-USD",
    "tag": "LOG",
-   "chg24": 37.04,
-   "vol24": 17192041
+   "chg24": 37.54,
+   "vol24": 17405170
   },
   {
    "pair": "PEARL-USD",
    "tag": "LOG",
-   "chg24": 2.74,
-   "vol24": 3903746
+   "chg24": 2.95,
+   "vol24": 3912420
   },
   {
    "pair": "CARD-USD",
    "tag": "LOG",
-   "chg24": -9.73,
-   "vol24": 395355
+   "chg24": -9.54,
+   "vol24": 394989
   },
   {
    "pair": "RITUAL-USD",
    "tag": "LOG",
-   "chg24": -26.34,
-   "vol24": 1669374
+   "chg24": -35.76,
+   "vol24": 1591695
   },
   {
    "pair": "FIGHT-USD",
    "tag": "LOG",
-   "chg24": -23.79,
-   "vol24": 6074890
+   "chg24": -24.58,
+   "vol24": 5905641
   },
   {
    "pair": "MON-USD",
    "tag": "LOG",
-   "chg24": -5.47,
-   "vol24": 4963989
+   "chg24": -5.54,
+   "vol24": 4985126
   },
   {
    "pair": "USELESS-USD",
    "tag": "LOG",
-   "chg24": -14.45,
-   "vol24": 5352158
+   "chg24": -14.25,
+   "vol24": 5473714
   },
   {
    "pair": "DOGE-USD",
    "tag": "LOG",
-   "chg24": -1.47,
-   "vol24": 12050807
+   "chg24": -0.82,
+   "vol24": 12243426
   },
   {
    "pair": "XRP-USD",
    "tag": "LOG",
-   "chg24": -7.16,
-   "vol24": 246028936
+   "chg24": -6.49,
+   "vol24": 249851047
   },
   {
    "pair": "PEPE-USD",
    "tag": "LOG",
-   "chg24": -0.89,
-   "vol24": 7021391
+   "chg24": 0.3,
+   "vol24": 7019200
   }
  ],
  "events": [
-  {
-   "id": "L682:ALGO-USD",
-   "t": "2026-12-03T19:51:00.000Z",
-   "type": "zap",
-   "pair": "ALGO-USD",
-   "reason": "other",
-   "detail": "+23.7%, vol $11.1M, fails $20M floor"
-  },
-  {
-   "id": "L683:ZEC-USD",
-   "t": "2026-12-03T19:51:00.000Z",
-   "type": "zap",
-   "pair": "ZEC-USD",
-   "reason": "other",
-   "detail": "already held"
-  },
-  {
-   "id": "L685:STRK-USD",
-   "t": "2026-12-03T20:08:00.000Z",
-   "type": "zap",
-   "pair": "STRK-USD",
-   "reason": "other",
-   "detail": "+41.1%, vol $16.2M, fails $20M floor"
-  },
   {
    "id": "L686:ALGO-USD",
    "t": "2026-12-03T20:08:00.000Z",
@@ -621,6 +597,30 @@
   {
    "id": "L761:ZEC-USD",
    "t": "2026-12-04T00:56:00.000Z",
+   "type": "zap",
+   "pair": "ZEC-USD",
+   "reason": "other",
+   "detail": "already held"
+  },
+  {
+   "id": "L763:STRK-USD",
+   "t": "2026-12-04T01:11:00.000Z",
+   "type": "zap",
+   "pair": "STRK-USD",
+   "reason": "other",
+   "detail": "+37.7%, vol $17.3M, fails $20M floor"
+  },
+  {
+   "id": "L764:ALGO-USD",
+   "t": "2026-12-04T01:11:00.000Z",
+   "type": "zap",
+   "pair": "ALGO-USD",
+   "reason": "other",
+   "detail": "+26.2%, vol $12.2M, fails $20M floor"
+  },
+  {
+   "id": "L765:ZEC-USD",
+   "t": "2026-12-04T01:11:00.000Z",
    "type": "zap",
    "pair": "ZEC-USD",
    "reason": "other",
@@ -1123,13 +1123,13 @@
   {
    "t": "2026-12-04T00:55:50.642Z",
    "v": 25.3052
+  },
+  {
+   "t": "2026-12-04T01:10:33.318Z",
+   "v": 25.3929
   }
  ],
  "log": [
-  "2026-12-03 19:06 ET | SKIP | ALGO-USD | +17.8%, vol $11.1M, fails $20M floor",
-  "2026-12-03 19:06 ET | SKIP | ZEC-USD | already held",
-  "2026-12-03 19:06 ET | RUN | - | public list 404 pairs, new listings 2 (CARD/PEARL ineligible), mover",
-  "2026-12-03 19:26 ET | SKIP | STRK-USD | +37.9%, vol $17.1M, fails $20M floor",
   "2026-12-03 19:26 ET | SKIP | ALGO-USD | +19.2%, vol $11.4M, fails $20M floor",
   "2026-12-03 19:26 ET | SKIP | ZEC-USD | already held",
   "2026-12-03 19:26 ET | RUN | - | public list 404 pairs, new listings 2 (CARD/PEARL ineligible), mover",
@@ -1140,7 +1140,11 @@
   "2026-12-03 19:56 ET | SKIP | STRK-USD | +36.3%, vol $17.2M, fails $20M floor",
   "2026-12-03 19:56 ET | SKIP | ALGO-USD | +20.7%, vol $11.6M, fails $20M floor",
   "2026-12-03 19:56 ET | SKIP | ZEC-USD | already held",
-  "2026-12-03 19:56 ET | RUN | - | public list 404 pairs, new listings 2 (CARD/PEARL ineligible), mover"
+  "2026-12-03 19:56 ET | RUN | - | public list 404 pairs, new listings 2 (CARD/PEARL ineligible), mover",
+  "2026-12-03 20:11 ET | SKIP | STRK-USD | +37.7%, vol $17.3M, fails $20M floor",
+  "2026-12-03 20:11 ET | SKIP | ALGO-USD | +26.2%, vol $12.2M, fails $20M floor",
+  "2026-12-03 20:11 ET | SKIP | ZEC-USD | already held",
+  "2026-12-03 20:11 ET | RUN | - | public list 404 pairs, new listings 2 (CARD/PEARL ineligible), mover"
  ],
  "rules": [
   [
