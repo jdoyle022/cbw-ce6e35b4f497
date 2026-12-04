@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "updated_iso": "2026-12-04T23:33:06.962Z",
- "updated_et": "12/4, 6:33 PM ET",
+ "updated_iso": "2026-12-04T23:52:17.771Z",
+ "updated_et": "12/4, 6:52 PM ET",
  "status": "live",
  "status_text": "LIVE",
  "log_exists": true,
- "log_events": 727,
+ "log_events": 728,
  "demo": false,
  "test": {
   "start_iso": "2026-12-01T23:30:00Z",
@@ -19,8 +19,8 @@
  },
  "account": {
   "cash_usd": 20.21,
-  "balance_as_of_iso": "2026-12-04T23:33:06.515Z",
-  "balance_as_of_et": "12/4, 6:33 PM ET",
+  "balance_as_of_iso": "2026-12-04T23:52:17.401Z",
+  "balance_as_of_et": "12/4, 6:52 PM ET",
   "has_snapshot": true
  },
  "positions": [
@@ -29,18 +29,18 @@
    "size": 0.00537056,
    "entry": 14,
    "cost": 0.0752,
-   "price_at_build": 913.17,
+   "price_at_build": 909.3,
    "opened_iso": "2026-12-03T19:05:00.000Z"
   }
  ],
  "pl": {
-  "equity": 25.1142,
-  "total": -0.0758,
+  "equity": 25.0935,
+  "total": -0.0965,
   "realized": -4.9048,
-  "unrealized_at_build": 4.829
+  "unrealized_at_build": 4.8083
  },
  "counters": {
-  "scanned": 724,
+  "scanned": 725,
   "bought": 1,
   "zapped": 479,
   "exits": 2
@@ -75,84 +75,77 @@
   {
    "pair": "ZEC-USD",
    "tag": "HELD",
-   "chg24": -2.79,
-   "vol24": 326984889
+   "chg24": -4.15,
+   "vol24": 332082902
   },
   {
    "pair": "ALGO-USD",
    "tag": "LOG",
-   "chg24": 4.01,
-   "vol24": 8952575
+   "chg24": 9.94,
+   "vol24": 9958390
   },
   {
    "pair": "STRK-USD",
    "tag": "LOG",
-   "chg24": -12.76,
-   "vol24": 6581151
+   "chg24": -10.04,
+   "vol24": 6685522
   },
   {
    "pair": "PEARL-USD",
    "tag": "LOG",
-   "chg24": -8.67,
-   "vol24": 1919277
+   "chg24": -4.25,
+   "vol24": 2071022
   },
   {
    "pair": "CARD-USD",
    "tag": "LOG",
-   "chg24": -13.48,
-   "vol24": 191355
+   "chg24": -13.21,
+   "vol24": 193556
   },
   {
    "pair": "RITUAL-USD",
    "tag": "LOG",
-   "chg24": -57.05,
-   "vol24": 447592
+   "chg24": -56.72,
+   "vol24": 438216
   },
   {
    "pair": "FIGHT-USD",
    "tag": "LOG",
-   "chg24": 1.97,
-   "vol24": 4240294
+   "chg24": 4.28,
+   "vol24": 4388872
   },
   {
    "pair": "MON-USD",
    "tag": "LOG",
-   "chg24": -12.04,
-   "vol24": 4459262
+   "chg24": -13.95,
+   "vol24": 4569029
   },
   {
    "pair": "USELESS-USD",
    "tag": "LOG",
-   "chg24": -18.35,
-   "vol24": 2525088
+   "chg24": -20.52,
+   "vol24": 2546931
   },
   {
    "pair": "DOGE-USD",
    "tag": "LOG",
-   "chg24": -16.5,
-   "vol24": 15256404
+   "chg24": -17.68,
+   "vol24": 15814761
   },
   {
    "pair": "XRP-USD",
    "tag": "LOG",
-   "chg24": -15.81,
-   "vol24": 228243546
+   "chg24": -14.34,
+   "vol24": 239510846
   },
   {
    "pair": "PEPE-USD",
    "tag": "LOG",
-   "chg24": -16.01,
-   "vol24": 6646164
+   "chg24": -16.82,
+   "vol24": 6848149
   }
  ],
  "events": [
-  {
-   "id": "L896:ZEC-USD",
-   "t": "2026-12-04T11:23:00.000Z",
-   "type": "scan",
-   "pair": "ZEC-USD",
-   "detail": "), cash $20.21, pause=no"
-  },
   {
    "id": "L897:ZEC-USD",
    "t": "2026-12-04T11:35:00.000Z",
@@ -572,6 +565,13 @@
   {
    "id": "L955:ZEC-USD",
    "t": "2026-12-04T23:33:00.000Z",
+   "type": "scan",
+   "pair": "ZEC-USD",
+   "detail": "), cash $20.21, pause=no"
+  },
+  {
+   "id": "L956:ZEC-USD",
+   "t": "2026-12-04T23:52:00.000Z",
    "type": "scan",
    "pair": "ZEC-USD",
    "detail": "), cash $20.21, pause=no"
@@ -1433,10 +1433,13 @@
   {
    "t": "2026-12-04T23:33:06.962Z",
    "v": 25.1142
+  },
+  {
+   "t": "2026-12-04T23:52:17.771Z",
+   "v": 25.0935
   }
  ],
  "log": [
-  "2026-12-04 15:03 ET | RUN | - | public list 404 pairs, new listings 2, movers 0 checked, research-ch",
   "2026-12-04 15:18 ET | RUN | - | public list 404 pairs, new listings 2, movers 0 checked, research-ch",
   "2026-12-04 15:32 ET | RUN | - | public list 404 pairs, new listings 2, movers 0 checked, research-ch",
   "2026-12-04 15:53 ET | RUN | - | public list 404 pairs, new listings 2, movers 0 checked, research-ch",
@@ -1450,7 +1453,8 @@
   "2026-12-04 17:49 ET | RUN | - | public list 404 pairs, new listings 2, movers 0 checked, research-ch",
   "2026-12-04 18:05 ET | RUN | - | public list 404 pairs, new listings 2, movers 0 checked, research-ch",
   "2026-12-04 18:23 ET | RUN | - | public list 404 pairs, new listings 2, movers 0 checked, research-ch",
-  "2026-12-04 18:33 ET | RUN | - | public list 404 pairs, new listings 2, movers 0 checked, research-ch"
+  "2026-12-04 18:33 ET | RUN | - | public list 404 pairs, new listings 2, movers 0 checked, research-ch",
+  "2026-12-04 18:52 ET | RUN | - | public list 404 pairs, new listings 2, movers 0 checked, research-ch"
  ],
  "rules": [
   [
