@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "updated_iso": "2026-12-05T02:55:08.540Z",
- "updated_et": "12/4, 9:55 PM ET",
+ "updated_iso": "2026-12-05T03:03:28.517Z",
+ "updated_et": "12/4, 10:03 PM ET",
  "status": "live",
  "status_text": "LIVE",
  "log_exists": true,
@@ -19,8 +19,8 @@
  },
  "account": {
   "cash_usd": 24.42,
-  "balance_as_of_iso": "2026-12-05T02:55:08.054Z",
-  "balance_as_of_et": "12/4, 9:55 PM ET",
+  "balance_as_of_iso": "2026-12-05T03:03:27.995Z",
+  "balance_as_of_et": "12/4, 10:03 PM ET",
   "has_snapshot": true
  },
  "positions": [],
@@ -66,74 +66,74 @@
   {
    "pair": "ZEC-USD",
    "tag": "LOG",
-   "chg24": -12.92,
-   "vol24": 347149594
+   "chg24": -8.94,
+   "vol24": 363976572
   },
   {
    "pair": "ALGO-USD",
    "tag": "LOG",
-   "chg24": 4.02,
-   "vol24": 10780923
+   "chg24": 5.5,
+   "vol24": 11061220
   },
   {
    "pair": "STRK-USD",
    "tag": "LOG",
-   "chg24": 5.71,
-   "vol24": 8008742
+   "chg24": 7.67,
+   "vol24": 8143259
   },
   {
    "pair": "PEARL-USD",
    "tag": "LOG",
-   "chg24": -12.48,
-   "vol24": 2011230
+   "chg24": -12.69,
+   "vol24": 2016355
   },
   {
    "pair": "CARD-USD",
    "tag": "LOG",
-   "chg24": -14.95,
-   "vol24": 234875
+   "chg24": -13.99,
+   "vol24": 237717
   },
   {
    "pair": "RITUAL-USD",
    "tag": "LOG",
-   "chg24": -55.52,
-   "vol24": 427674
+   "chg24": -54.61,
+   "vol24": 439934
   },
   {
    "pair": "FIGHT-USD",
    "tag": "LOG",
-   "chg24": -5.6,
-   "vol24": 3362093
+   "chg24": -2.9,
+   "vol24": 3411612
   },
   {
    "pair": "MON-USD",
    "tag": "LOG",
-   "chg24": -9.66,
-   "vol24": 5069139
+   "chg24": -7.55,
+   "vol24": 5158460
   },
   {
    "pair": "USELESS-USD",
    "tag": "LOG",
-   "chg24": -17.21,
-   "vol24": 2527335
+   "chg24": -15.14,
+   "vol24": 2592434
   },
   {
    "pair": "DOGE-USD",
    "tag": "LOG",
-   "chg24": -19.57,
-   "vol24": 17264845
+   "chg24": -18.72,
+   "vol24": 17481575
   },
   {
    "pair": "XRP-USD",
    "tag": "LOG",
-   "chg24": -15.47,
-   "vol24": 264713157
+   "chg24": -14.83,
+   "vol24": 267224381
   },
   {
    "pair": "PEPE-USD",
    "tag": "LOG",
-   "chg24": -18.35,
-   "vol24": 7224613
+   "chg24": -17.38,
+   "vol24": 7329243
   }
  ],
  "events": [
@@ -1467,10 +1467,13 @@
   {
    "t": "2026-12-05T02:40:47.165Z",
    "v": 24.42
+  },
+  {
+   "t": "2026-12-05T03:03:28.517Z",
+   "v": 24.42
   }
  ],
  "log": [
-  "2026-12-04 18:23 ET | RUN | - | public list 404 pairs, new listings 2, movers 0 checked, research-ch",
   "2026-12-04 18:33 ET | RUN | - | public list 404 pairs, new listings 2, movers 0 checked, research-ch",
   "2026-12-04 18:52 ET | RUN | - | public list 404 pairs, new listings 2, movers 0 checked, research-ch",
   "2026-12-04 19:08 ET | RUN | - | public list 404 pairs, new listings 2, movers 0 checked, research-ch",
@@ -1484,7 +1487,8 @@
   "2026-12-04 21:09 ET | RUN | - | public list 404 pairs, new listings 2, movers 0 checked, research-ch",
   "2026-12-04 21:26 ET | RUN | - | public list 404 pairs, new listings 2, movers 0 checked, research-ch",
   "2026-12-04 21:40 ET | RUN | - | public list 404 pairs, new listings 2, movers 0 checked, research-ch",
-  "2026-12-04 21:55 ET | RUN | - | public list 404 pairs, new listings 2, movers 0 checked, research-ch"
+  "2026-12-04 21:55 ET | RUN | - | public list 404 pairs, new listings 2, movers 0 checked, research-ch",
+  "2026-12-04 22:03 ET | RUN | - | public list 404 pairs, new listings 2, movers 0 checked, research-ch"
  ],
  "rules": [
   [
