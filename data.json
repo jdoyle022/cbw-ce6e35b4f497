@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "updated_iso": "2026-12-05T19:20:19.135Z",
- "updated_et": "12/5, 2:20 PM ET",
+ "updated_iso": "2026-12-05T19:32:57.522Z",
+ "updated_et": "12/5, 2:32 PM ET",
  "status": "live",
  "status_text": "LIVE",
  "log_exists": true,
- "log_events": 811,
+ "log_events": 812,
  "demo": false,
  "test": {
   "start_iso": "2026-12-01T23:30:00Z",
@@ -19,8 +19,8 @@
  },
  "account": {
   "cash_usd": 24.42,
-  "balance_as_of_iso": "2026-12-05T19:20:18.716Z",
-  "balance_as_of_et": "12/5, 2:20 PM ET",
+  "balance_as_of_iso": "2026-12-05T19:32:57.068Z",
+  "balance_as_of_et": "12/5, 2:32 PM ET",
   "has_snapshot": true
  },
  "positions": [],
@@ -31,15 +31,15 @@
   "unrealized_at_build": 0
  },
  "counters": {
-  "scanned": 808,
+  "scanned": 809,
   "bought": 1,
-  "zapped": 552,
+  "zapped": 553,
   "exits": 2
  },
  "kill_reasons": [
   {
    "r": "other",
-   "n": 539
+   "n": 540
   },
   {
    "r": "not a spot pair",
@@ -66,85 +66,77 @@
   {
    "pair": "ALGO-USD",
    "tag": "LOG",
-   "chg24": 34.79,
-   "vol24": 16247525
+   "chg24": 35.68,
+   "vol24": 16316205
   },
   {
    "pair": "STRK-USD",
    "tag": "LOG",
-   "chg24": 53.98,
-   "vol24": 19587285
+   "chg24": 56.32,
+   "vol24": 20153133
   },
   {
    "pair": "ZEC-USD",
    "tag": "LOG",
-   "chg24": -14.73,
-   "vol24": 353630365
+   "chg24": -13.59,
+   "vol24": 357761694
   },
   {
    "pair": "PEARL-USD",
    "tag": "LOG",
-   "chg24": -6.16,
-   "vol24": 1506341
+   "chg24": -5.94,
+   "vol24": 1494792
   },
   {
    "pair": "CARD-USD",
    "tag": "LOG",
-   "chg24": -11.01,
-   "vol24": 250043
+   "chg24": -11.03,
+   "vol24": 249936
   },
   {
    "pair": "RITUAL-USD",
    "tag": "LOG",
-   "chg24": -39.46,
-   "vol24": 429854
+   "chg24": -44.15,
+   "vol24": 424338
   },
   {
    "pair": "FIGHT-USD",
    "tag": "LOG",
-   "chg24": 3.73,
-   "vol24": 2455321
+   "chg24": 5.44,
+   "vol24": 2460466
   },
   {
    "pair": "MON-USD",
    "tag": "LOG",
-   "chg24": -11.76,
-   "vol24": 4291839
+   "chg24": -11.87,
+   "vol24": 4287839
   },
   {
    "pair": "USELESS-USD",
    "tag": "LOG",
-   "chg24": -8.77,
-   "vol24": 2934649
+   "chg24": -8.04,
+   "vol24": 2961540
   },
   {
    "pair": "DOGE-USD",
    "tag": "LOG",
-   "chg24": -19.89,
-   "vol24": 23180092
+   "chg24": -19.4,
+   "vol24": 23340754
   },
   {
    "pair": "XRP-USD",
    "tag": "LOG",
-   "chg24": -6.72,
-   "vol24": 313283929
+   "chg24": -6.7,
+   "vol24": 314396533
   },
   {
    "pair": "PEPE-USD",
    "tag": "LOG",
-   "chg24": -6.65,
-   "vol24": 8872224
+   "chg24": -6.01,
+   "vol24": 8935670
   }
  ],
  "events": [
-  {
-   "id": "L999:STRK-USD",
-   "t": "2026-12-05T07:25:00.000Z",
-   "type": "zap",
-   "pair": "STRK-USD",
-   "reason": "other",
-   "detail": "+25.6%, vol $10.3M, fails $20M floor"
-  },
   {
    "id": "L1001:STRK-USD",
    "t": "2026-12-05T07:41:00.000Z",
@@ -616,6 +608,14 @@
    "pair": "ALGO-USD",
    "reason": "other",
    "detail": "+35.1%, vol $16.2M, fails $20M floor"
+  },
+  {
+   "id": "L1108:ALGO-USD",
+   "t": "2026-12-05T19:32:00.000Z",
+   "type": "zap",
+   "pair": "ALGO-USD",
+   "reason": "other",
+   "detail": "+35.6%, vol $16.3M, fails $20M floor"
   }
  ],
  "equity": [
@@ -1686,11 +1686,13 @@
   {
    "t": "2026-12-05T19:08:24.491Z",
    "v": 24.42
+  },
+  {
+   "t": "2026-12-05T19:32:57.522Z",
+   "v": 24.42
   }
  ],
  "log": [
-  "2026-12-05 13:24 ET | SKIP | STRK-USD | +48.7%, vol $18.5M, fails $20M floor",
-  "2026-12-05 13:24 ET | SKIP | ALGO-USD | +38.1%, vol $15.9M, fails $20M floor",
   "2026-12-05 13:24 ET | RUN | - | public list 404 pairs, new listings 2, movers 2 checked, research-ch",
   "2026-12-05 13:38 ET | SKIP | STRK-USD | +48.8%, vol $18.7M, fails $20M floor",
   "2026-12-05 13:38 ET | SKIP | ALGO-USD | +34.3%, vol $16.0M, fails $20M floor",
@@ -1703,7 +1705,9 @@
   "2026-12-05 14:08 ET | RUN | - | public list 404 pairs, new listings 2, movers 2 checked, research-ch",
   "2026-12-05 14:20 ET | SKIP | STRK-USD | +54.7%, vol $19.6M, fails $20M floor",
   "2026-12-05 14:20 ET | SKIP | ALGO-USD | +35.1%, vol $16.2M, fails $20M floor",
-  "2026-12-05 14:20 ET | RUN | - | public list 404 pairs, new listings 2, movers 2 checked, research-ch"
+  "2026-12-05 14:20 ET | RUN | - | public list 404 pairs, new listings 2, movers 2 checked, research-ch",
+  "2026-12-05 14:32 ET | SKIP | ALGO-USD | +35.6%, vol $16.3M, fails $20M floor",
+  "2026-12-05 14:32 ET | RUN | - | public list 404 pairs, new listings 2, movers 2 checked, research-ch"
  ],
  "rules": [
   [
