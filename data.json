@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "updated_iso": "2026-12-06T07:02:58.252Z",
- "updated_et": "12/6, 2:02 AM ET",
+ "updated_iso": "2026-12-06T07:26:25.159Z",
+ "updated_et": "12/6, 2:26 AM ET",
  "status": "live",
  "status_text": "LIVE",
  "log_exists": true,
- "log_events": 890,
+ "log_events": 891,
  "demo": false,
  "test": {
   "start_iso": "2026-12-01T23:30:00Z",
@@ -19,8 +19,8 @@
  },
  "account": {
   "cash_usd": 24.42,
-  "balance_as_of_iso": "2026-12-06T07:02:57.819Z",
-  "balance_as_of_et": "12/6, 2:02 AM ET",
+  "balance_as_of_iso": "2026-12-06T07:26:24.427Z",
+  "balance_as_of_et": "12/6, 2:26 AM ET",
   "has_snapshot": true
  },
  "positions": [],
@@ -31,7 +31,7 @@
   "unrealized_at_build": 0
  },
  "counters": {
-  "scanned": 887,
+  "scanned": 888,
   "bought": 1,
   "zapped": 616,
   "exits": 2
@@ -66,85 +66,77 @@
   {
    "pair": "BTC-USD",
    "tag": "LOG",
-   "chg24": -2.86,
-   "vol24": 2221109165
+   "chg24": -2.95,
+   "vol24": 2213703889
   },
   {
    "pair": "ALGO-USD",
    "tag": "LOG",
-   "chg24": 15.5,
-   "vol24": 15785269
+   "chg24": 12.34,
+   "vol24": 15574897
   },
   {
    "pair": "HBAR-USD",
    "tag": "LOG",
-   "chg24": 7.89,
-   "vol24": 17772077
+   "chg24": 7.46,
+   "vol24": 17741805
   },
   {
    "pair": "PEPE-USD",
    "tag": "LOG",
-   "chg24": 13.26,
-   "vol24": 6640519
+   "chg24": 12.41,
+   "vol24": 6639524
   },
   {
    "pair": "VVV-USD",
    "tag": "LOG",
-   "chg24": 4.01,
-   "vol24": 10284510
+   "chg24": 3.2,
+   "vol24": 10176502
   },
   {
    "pair": "XLM-USD",
    "tag": "LOG",
    "chg24": 6.87,
-   "vol24": 13787777
+   "vol24": 13740370
   },
   {
    "pair": "STRK-USD",
    "tag": "LOG",
-   "chg24": 52.99,
-   "vol24": 34437333
+   "chg24": 55.6,
+   "vol24": 35075266
   },
   {
    "pair": "ZEC-USD",
    "tag": "LOG",
-   "chg24": -3.01,
-   "vol24": 211584954
+   "chg24": -3.6,
+   "vol24": 211206740
   },
   {
    "pair": "PEARL-USD",
    "tag": "LOG",
-   "chg24": -0.44,
-   "vol24": 454251
+   "chg24": -3.75,
+   "vol24": 463609
   },
   {
    "pair": "CARD-USD",
    "tag": "LOG",
-   "chg24": -0.9,
-   "vol24": 164794
+   "chg24": -1.46,
+   "vol24": 167036
   },
   {
    "pair": "RITUAL-USD",
    "tag": "LOG",
-   "chg24": -10.1,
-   "vol24": 352050
+   "chg24": -5.74,
+   "vol24": 341018
   },
   {
    "pair": "FIGHT-USD",
    "tag": "LOG",
-   "chg24": 0.61,
-   "vol24": 2327809
+   "chg24": 0.92,
+   "vol24": 2363820
   }
  ],
  "events": [
-  {
-   "id": "L1141:ALGO-USD",
-   "t": "2026-12-05T23:03:00.000Z",
-   "type": "zap",
-   "pair": "ALGO-USD",
-   "reason": "other",
-   "detail": "+22.1%, vol $16.2M, fails $20M floor"
-  },
   {
    "id": "L1142:HBAR-USD",
    "t": "2026-12-05T23:03:00.000Z",
@@ -598,6 +590,13 @@
   {
    "id": "L1218:BTC-USD",
    "t": "2026-12-06T07:02:00.000Z",
+   "type": "scan",
+   "pair": "BTC-USD",
+   "detail": "), cash $24.42, pause=no"
+  },
+  {
+   "id": "L1219:BTC-USD",
+   "t": "2026-12-06T07:26:00.000Z",
    "type": "scan",
    "pair": "BTC-USD",
    "detail": "), cash $24.42, pause=no"
@@ -1791,10 +1790,13 @@
   {
    "t": "2026-12-06T06:52:25.169Z",
    "v": 24.42
+  },
+  {
+   "t": "2026-12-06T07:26:25.159Z",
+   "v": 24.42
   }
  ],
  "log": [
-  "2026-12-05 23:03 ET | RUN | - | public list 404 pairs, new listings 2, movers 2 checked, research-ch",
   "2026-12-05 23:22 ET | SKIP | ALGO-USD | +16.4%, vol $15.1M, fails $20M floor",
   "2026-12-05 23:22 ET | RUN | - | public list 404 pairs, new listings 2, movers 2 checked, research-ch",
   "2026-12-05 23:36 ET | SKIP | ALGO-USD | +16.1%, vol $15.1M, fails $20M floor",
@@ -1808,7 +1810,8 @@
   "2026-12-06 01:17 ET | RUN | - | public list 404 pairs, new listings 2, movers 1 checked, research-ch",
   "2026-12-06 01:32 ET | RUN | - | public list 404 pairs, new listings 2, movers 1 checked, research-ch",
   "2026-12-06 01:52 ET | RUN | - | public list 404 pairs, new listings 2, movers 1 checked, research-ch",
-  "2026-12-06 02:02 ET | RUN | - | public list 404 pairs, new listings 2, movers 1 checked, research-ch"
+  "2026-12-06 02:02 ET | RUN | - | public list 404 pairs, new listings 2, movers 1 checked, research-ch",
+  "2026-12-06 02:26 ET | RUN | - | public list 404 pairs, new listings 2, movers 1 checked, research-ch"
  ],
  "rules": [
   [
