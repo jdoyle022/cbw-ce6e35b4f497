@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "updated_iso": "2026-12-07T09:19:32.009Z",
- "updated_et": "12/7, 4:19 AM ET",
+ "updated_iso": "2026-12-07T09:36:33.702Z",
+ "updated_et": "12/7, 4:36 AM ET",
  "status": "live",
  "status_text": "LIVE",
  "log_exists": true,
@@ -19,8 +19,8 @@
  },
  "account": {
   "cash_usd": 24.42,
-  "balance_as_of_iso": "2026-12-07T09:19:31.290Z",
-  "balance_as_of_et": "12/7, 4:19 AM ET",
+  "balance_as_of_iso": "2026-12-07T09:36:33.144Z",
+  "balance_as_of_et": "12/7, 4:36 AM ET",
   "has_snapshot": true
  },
  "positions": [],
@@ -66,74 +66,74 @@
   {
    "pair": "PEPE-USD",
    "tag": "LOG",
-   "chg24": 21.66,
-   "vol24": 9768555
+   "chg24": 16.56,
+   "vol24": 9552892
   },
   {
    "pair": "PEARL-USD",
    "tag": "LOG",
-   "chg24": 6.52,
-   "vol24": 1113639
+   "chg24": 6.11,
+   "vol24": 1106177
   },
   {
    "pair": "CARD-USD",
    "tag": "LOG",
-   "chg24": 8.95,
-   "vol24": 154074
+   "chg24": 8.42,
+   "vol24": 153655
   },
   {
    "pair": "BTC-USD",
    "tag": "LOG",
-   "chg24": 10.88,
-   "vol24": 1603159293
+   "chg24": 9.1,
+   "vol24": 1591286708
   },
   {
    "pair": "ZEC-USD",
    "tag": "LOG",
-   "chg24": 0.18,
-   "vol24": 168334497
+   "chg24": 1.29,
+   "vol24": 172912094
   },
   {
    "pair": "HBAR-USD",
    "tag": "LOG",
-   "chg24": 3.23,
-   "vol24": 11927292
+   "chg24": 2.02,
+   "vol24": 11754835
   },
   {
    "pair": "DOGE-USD",
    "tag": "LOG",
-   "chg24": 10.5,
-   "vol24": 8832926
+   "chg24": 9.6,
+   "vol24": 8756449
   },
   {
    "pair": "AERO-USD",
    "tag": "LOG",
-   "chg24": 6.76,
-   "vol24": 5549575
+   "chg24": 5.24,
+   "vol24": 5527035
   },
   {
    "pair": "ALGO-USD",
    "tag": "LOG",
-   "chg24": -4.7,
-   "vol24": 11834934
+   "chg24": -6.98,
+   "vol24": 11821944
   },
   {
    "pair": "XLM-USD",
    "tag": "LOG",
-   "chg24": 6.89,
-   "vol24": 9122190
+   "chg24": 5.31,
+   "vol24": 9021781
   },
   {
    "pair": "VVV-USD",
    "tag": "LOG",
-   "chg24": 5.88,
-   "vol24": 5283505
+   "chg24": 6.21,
+   "vol24": 5401829
   },
   {
    "pair": "STRK-USD",
    "tag": "LOG",
-   "chg24": -14.14,
-   "vol24": 27951670
+   "chg24": -18.8,
+   "vol24": 27934413
   }
  ],
  "events": [
@@ -2064,6 +2064,10 @@
   },
   {
    "t": "2026-12-07T09:19:32.009Z",
+   "v": 24.42
+  },
+  {
+   "t": "2026-12-07T09:36:33.702Z",
    "v": 24.42
   }
  ],
