@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "updated_iso": "2026-12-07T07:36:42.834Z",
- "updated_et": "12/7, 2:36 AM ET",
+ "updated_iso": "2026-12-07T07:47:48.256Z",
+ "updated_et": "12/7, 2:47 AM ET",
  "status": "live",
  "status_text": "LIVE",
  "log_exists": true,
- "log_events": 1104,
+ "log_events": 1105,
  "demo": false,
  "test": {
   "start_iso": "2026-12-01T23:30:00Z",
@@ -19,8 +19,8 @@
  },
  "account": {
   "cash_usd": 24.42,
-  "balance_as_of_iso": "2026-12-07T07:36:42.269Z",
-  "balance_as_of_et": "12/7, 2:36 AM ET",
+  "balance_as_of_iso": "2026-12-07T07:47:47.737Z",
+  "balance_as_of_et": "12/7, 2:47 AM ET",
   "has_snapshot": true
  },
  "positions": [],
@@ -31,15 +31,15 @@
   "unrealized_at_build": 0
  },
  "counters": {
-  "scanned": 1100,
+  "scanned": 1101,
   "bought": 1,
-  "zapped": 737,
+  "zapped": 738,
   "exits": 3
  },
  "kill_reasons": [
   {
    "r": "other",
-   "n": 722
+   "n": 723
   },
   {
    "r": "not a spot pair",
@@ -66,85 +66,77 @@
   {
    "pair": "PEPE-USD",
    "tag": "LOG",
-   "chg24": 17.09,
-   "vol24": 9468662
+   "chg24": 17.83,
+   "vol24": 9438951
   },
   {
    "pair": "PEARL-USD",
    "tag": "LOG",
-   "chg24": 8.79,
-   "vol24": 1129780
+   "chg24": 6.52,
+   "vol24": 1117716
   },
   {
    "pair": "CARD-USD",
    "tag": "LOG",
-   "chg24": 7.21,
-   "vol24": 264884
+   "chg24": 8.36,
+   "vol24": 249141
   },
   {
    "pair": "BTC-USD",
    "tag": "LOG",
-   "chg24": 9.99,
-   "vol24": 1528822883
+   "chg24": 9.21,
+   "vol24": 1525174455
   },
   {
    "pair": "ZEC-USD",
    "tag": "LOG",
-   "chg24": -3.03,
-   "vol24": 164804659
+   "chg24": -2.85,
+   "vol24": 164058700
   },
   {
    "pair": "HBAR-USD",
    "tag": "LOG",
-   "chg24": 3.5,
-   "vol24": 11861252
+   "chg24": 3.99,
+   "vol24": 11886632
   },
   {
    "pair": "DOGE-USD",
    "tag": "LOG",
-   "chg24": 9.1,
-   "vol24": 8706353
+   "chg24": 8.95,
+   "vol24": 8723369
   },
   {
    "pair": "AERO-USD",
    "tag": "LOG",
-   "chg24": 6.8,
-   "vol24": 5508781
+   "chg24": 6.46,
+   "vol24": 5491646
   },
   {
    "pair": "ALGO-USD",
    "tag": "LOG",
-   "chg24": 1.54,
-   "vol24": 12041540
+   "chg24": 1.62,
+   "vol24": 11999758
   },
   {
    "pair": "XLM-USD",
    "tag": "LOG",
-   "chg24": 4.16,
-   "vol24": 8833907
+   "chg24": 4.37,
+   "vol24": 8880562
   },
   {
    "pair": "VVV-USD",
    "tag": "LOG",
-   "chg24": 5.9,
-   "vol24": 5068914
+   "chg24": 6,
+   "vol24": 5076920
   },
   {
    "pair": "STRK-USD",
    "tag": "LOG",
-   "chg24": 4.98,
-   "vol24": 33152119
+   "chg24": 2.57,
+   "vol24": 32282741
   }
  ],
  "events": [
-  {
-   "id": "L1374:PEPE-USD",
-   "t": "2026-12-06T23:37:00.000Z",
-   "type": "zap",
-   "pair": "PEPE-USD",
-   "reason": "other",
-   "detail": "+16.3%, vol $8.7M, fails $20M floor"
-  },
   {
    "id": "L1375:BTC-USD",
    "t": "2026-12-06T23:37:00.000Z",
@@ -592,6 +584,14 @@
    "pair": "PEPE-USD",
    "reason": "other",
    "detail": "+17.9%, vol $9.2M, fails $20M floor"
+  },
+  {
+   "id": "L1442:PEPE-USD",
+   "t": "2026-12-07T07:47:00.000Z",
+   "type": "zap",
+   "pair": "PEPE-USD",
+   "reason": "other",
+   "detail": "+18.2%, vol $9.3M, fails $20M floor"
   }
  ],
  "equity": [
@@ -2038,11 +2038,13 @@
   {
    "t": "2026-12-07T07:23:40.893Z",
    "v": 24.42
+  },
+  {
+   "t": "2026-12-07T07:47:48.256Z",
+   "v": 24.42
   }
  ],
  "log": [
-  "2026-12-07 01:13 ET | EXIT | ZEC-USD | STOP hit (late log; fill was 2026-12-04 9:32:34 PM ET) | SELL",
-  "2026-12-07 01:13 ET | NOTE | BTC-USD | Pre-existing Default holding 0.00181064 BTC (~$87 at $48,067)",
   "2026-12-07 01:19 ET | SKIP | CARD-USD | EQUITY product type, excluded",
   "2026-12-07 01:19 ET | SKIP | PEARL-USD | not tradable on this domain (onchain/DEX), excluded",
   "2026-12-07 01:19 ET | SKIP | PEPE-USD | +15.9%, vol $9.2M, fails $20M floor",
@@ -2055,7 +2057,9 @@
   "2026-12-07 02:23 ET | SKIP | PEPE-USD | +16.9%, vol $9.1M, fails $20M floor",
   "2026-12-07 02:23 ET | RUN | - | public list 404 pairs, new listings 2 (seasoned 2, CARD equity / PEA",
   "2026-12-07 02:36 ET | SKIP | PEPE-USD | +17.9%, vol $9.2M, fails $20M floor",
-  "2026-12-07 02:36 ET | RUN | - | public list 404 pairs, new listings 2 (seasoned 2, CARD equity / PEA"
+  "2026-12-07 02:36 ET | RUN | - | public list 404 pairs, new listings 2 (seasoned 2, CARD equity / PEA",
+  "2026-12-07 02:47 ET | SKIP | PEPE-USD | +18.2%, vol $9.3M, fails $20M floor",
+  "2026-12-07 02:47 ET | RUN | - | public list 404 pairs, new listings 2 (seasoned 2, CARD equity / PEA"
  ],
  "rules": [
   [
