@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "updated_iso": "2026-12-07T18:38:48.529Z",
- "updated_et": "12/7, 1:38 PM ET",
+ "updated_iso": "2026-12-07T18:51:03.812Z",
+ "updated_et": "12/7, 1:51 PM ET",
  "status": "live",
  "status_text": "LIVE",
  "log_exists": true,
@@ -19,8 +19,8 @@
  },
  "account": {
   "cash_usd": 24.42,
-  "balance_as_of_iso": "2026-12-07T18:38:46.100Z",
-  "balance_as_of_et": "12/7, 1:38 PM ET",
+  "balance_as_of_iso": "2026-12-07T18:51:03.388Z",
+  "balance_as_of_et": "12/7, 1:51 PM ET",
   "has_snapshot": true
  },
  "positions": [],
@@ -66,74 +66,74 @@
   {
    "pair": "PEPE-USD",
    "tag": "LOG",
-   "chg24": 4.57,
-   "vol24": 6319829
+   "chg24": 4.3,
+   "vol24": 6240534
   },
   {
    "pair": "PEARL-USD",
    "tag": "LOG",
-   "chg24": 7.35,
-   "vol24": 1128607
+   "chg24": 7.9,
+   "vol24": 1146118
   },
   {
    "pair": "CARD-USD",
    "tag": "LOG",
-   "chg24": -3.01,
-   "vol24": 107961
+   "chg24": -3.52,
+   "vol24": 108080
   },
   {
    "pair": "BTC-USD",
    "tag": "LOG",
-   "chg24": 4.01,
-   "vol24": 1525591599
+   "chg24": 3.77,
+   "vol24": 1524502710
   },
   {
    "pair": "ZEC-USD",
    "tag": "LOG",
-   "chg24": -10.3,
-   "vol24": 141123082
+   "chg24": -12.69,
+   "vol24": 141165260
   },
   {
    "pair": "HBAR-USD",
    "tag": "LOG",
-   "chg24": -3.01,
-   "vol24": 8022511
+   "chg24": -2.93,
+   "vol24": 7902375
   },
   {
    "pair": "DOGE-USD",
    "tag": "LOG",
-   "chg24": 0.47,
-   "vol24": 7124860
+   "chg24": 0.06,
+   "vol24": 7068672
   },
   {
    "pair": "AERO-USD",
    "tag": "LOG",
-   "chg24": -1.87,
-   "vol24": 4530395
+   "chg24": -2.02,
+   "vol24": 4510976
   },
   {
    "pair": "ALGO-USD",
    "tag": "LOG",
-   "chg24": -16.14,
-   "vol24": 7568646
+   "chg24": -15.8,
+   "vol24": 7499994
   },
   {
    "pair": "XLM-USD",
    "tag": "LOG",
-   "chg24": 3.68,
-   "vol24": 10098385
+   "chg24": 3.26,
+   "vol24": 10085438
   },
   {
    "pair": "VVV-USD",
    "tag": "LOG",
-   "chg24": 7.55,
-   "vol24": 7104345
+   "chg24": 6.19,
+   "vol24": 7051431
   },
   {
    "pair": "STRK-USD",
    "tag": "LOG",
-   "chg24": -20.04,
-   "vol24": 23830795
+   "chg24": -18.17,
+   "vol24": 23714629
   }
  ],
  "events": [
@@ -2158,7 +2158,6 @@
   }
  ],
  "log": [
-  "2026-12-07 09:56 ET | RUN | - | public list 404 pairs, new listings 2 (CARD equity / PEARL onchain s",
   "2026-12-07 10:10 ET | RUN | - | public list 404 pairs, new listings 2 (CARD equity / PEARL onchain s",
   "2026-12-07 10:29 ET | RUN | - | public list 404 pairs, new listings 2 (CARD equity / PEARL onchain s",
   "2026-12-07 10:40 ET | RUN | - | public list 404 pairs, new listings 2 (CARD equity / PEARL onchain s",
@@ -2172,7 +2171,8 @@
   "2026-12-07 12:36 ET | RUN | - | public list 404 pairs, new listings 2 (CARD equity / PEARL onchain s",
   "2026-12-07 12:50 ET | RUN | - | public list 404 pairs, new listings 2 (CARD equity / PEARL onchain s",
   "2026-12-07 13:12 ET | RUN | - | public list 404 pairs, new listings 2 (CARD equity / PEARL onchain s",
-  "2026-12-07 13:21 ET | RUN | - | public list 404 pairs, new listings 2 (CARD equity / PEARL onchain s"
+  "2026-12-07 13:21 ET | RUN | - | public list 404 pairs, new listings 2 (CARD equity / PEARL onchain s",
+  "2026-12-07 13:38 ET | RUN | - | public list 404 pairs, new listings 2 (CARD equity / PEARL onchain s"
  ],
  "rules": [
   [
