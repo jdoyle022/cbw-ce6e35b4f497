@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "updated_iso": "2026-12-08T07:23:51.446Z",
- "updated_et": "12/8, 2:23 AM ET",
+ "updated_iso": "2026-12-08T07:26:02.213Z",
+ "updated_et": "12/8, 2:26 AM ET",
  "status": "live",
  "status_text": "LIVE",
  "log_exists": true,
@@ -19,8 +19,8 @@
  },
  "account": {
   "cash_usd": 24.42,
-  "balance_as_of_iso": "2026-12-08T07:23:50.074Z",
-  "balance_as_of_et": "12/8, 2:23 AM ET",
+  "balance_as_of_iso": "2026-12-08T07:25:53.963Z",
+  "balance_as_of_et": "12/8, 2:25 AM ET",
   "has_snapshot": true
  },
  "positions": [],
@@ -66,20 +66,20 @@
   {
    "pair": "ZETA-USD",
    "tag": "LOG",
-   "chg24": 120.2,
-   "vol24": 11920815
+   "chg24": 111.72,
+   "vol24": 11506390
   },
   {
    "pair": "PEPE-USD",
    "tag": "LOG",
-   "chg24": -0.55,
-   "vol24": 4347700
+   "chg24": -1.09,
+   "vol24": 4347570
   },
   {
    "pair": "PEARL-USD",
    "tag": "LOG",
-   "chg24": -3.08,
-   "vol24": 875413
+   "chg24": -2.85,
+   "vol24": 879589
   },
   {
    "pair": "CARD-USD",
@@ -90,50 +90,50 @@
   {
    "pair": "BTC-USD",
    "tag": "LOG",
-   "chg24": -1.53,
-   "vol24": 1281111639
+   "chg24": -1.59,
+   "vol24": 1281206416
   },
   {
    "pair": "ZEC-USD",
    "tag": "LOG",
-   "chg24": -4.96,
-   "vol24": 138830710
+   "chg24": -4.68,
+   "vol24": 139052884
   },
   {
    "pair": "HBAR-USD",
    "tag": "LOG",
    "chg24": -2.79,
-   "vol24": 4378472
+   "vol24": 4391935
   },
   {
    "pair": "DOGE-USD",
    "tag": "LOG",
-   "chg24": -3.18,
-   "vol24": 5852086
+   "chg24": -3.14,
+   "vol24": 5867091
   },
   {
    "pair": "AERO-USD",
    "tag": "LOG",
-   "chg24": -7.26,
-   "vol24": 2931210
+   "chg24": -7.29,
+   "vol24": 2936636
   },
   {
    "pair": "ALGO-USD",
    "tag": "LOG",
-   "chg24": -13.01,
-   "vol24": 6998106
+   "chg24": -12.86,
+   "vol24": 7005720
   },
   {
    "pair": "XLM-USD",
    "tag": "LOG",
-   "chg24": 2.72,
-   "vol24": 9183309
+   "chg24": 2.86,
+   "vol24": 9205498
   },
   {
    "pair": "VVV-USD",
    "tag": "LOG",
-   "chg24": -6.73,
-   "vol24": 7299021
+   "chg24": -6.95,
+   "vol24": 7291217
   }
  ],
  "events": [
