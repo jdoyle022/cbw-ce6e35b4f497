@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "updated_iso": "2026-12-08T04:51:55.149Z",
- "updated_et": "12/7, 11:51 PM ET",
+ "updated_iso": "2026-12-08T05:06:43.851Z",
+ "updated_et": "12/8, 12:06 AM ET",
  "status": "live",
  "status_text": "LIVE",
  "log_exists": true,
- "log_events": 1129,
+ "log_events": 1130,
  "demo": false,
  "test": {
   "start_iso": "2026-12-01T23:30:00Z",
@@ -19,8 +19,8 @@
  },
  "account": {
   "cash_usd": 24.42,
-  "balance_as_of_iso": "2026-12-08T04:51:54.585Z",
-  "balance_as_of_et": "12/7, 11:51 PM ET",
+  "balance_as_of_iso": "2026-12-08T05:06:43.399Z",
+  "balance_as_of_et": "12/8, 12:06 AM ET",
   "has_snapshot": true
  },
  "positions": [],
@@ -31,15 +31,15 @@
   "unrealized_at_build": 0
  },
  "counters": {
-  "scanned": 1125,
+  "scanned": 1126,
   "bought": 1,
-  "zapped": 762,
+  "zapped": 763,
   "exits": 3
  },
  "kill_reasons": [
   {
    "r": "other",
-   "n": 747
+   "n": 748
   },
   {
    "r": "not a spot pair",
@@ -66,84 +66,77 @@
   {
    "pair": "ZETA-USD",
    "tag": "LOG",
-   "chg24": 58.83,
-   "vol24": 7043941
+   "chg24": 68.62,
+   "vol24": 7618779
   },
   {
    "pair": "PEPE-USD",
    "tag": "LOG",
-   "chg24": 0.84,
-   "vol24": 4811448
+   "chg24": 0.56,
+   "vol24": 4798681
   },
   {
    "pair": "PEARL-USD",
    "tag": "LOG",
-   "chg24": 1.44,
-   "vol24": 1007111
+   "chg24": 1.74,
+   "vol24": 1009505
   },
   {
    "pair": "CARD-USD",
    "tag": "LOG",
-   "chg24": -6.53,
-   "vol24": 48110
+   "chg24": -6.57,
+   "vol24": 48187
   },
   {
    "pair": "BTC-USD",
    "tag": "LOG",
-   "chg24": -0.61,
-   "vol24": 1399175973
+   "chg24": -0.57,
+   "vol24": 1397544919
   },
   {
    "pair": "ZEC-USD",
    "tag": "LOG",
-   "chg24": -4.03,
-   "vol24": 142539856
+   "chg24": -3.8,
+   "vol24": 142630584
   },
   {
    "pair": "HBAR-USD",
    "tag": "LOG",
-   "chg24": -3.4,
-   "vol24": 4637230
+   "chg24": -2.93,
+   "vol24": 4643126
   },
   {
    "pair": "DOGE-USD",
    "tag": "LOG",
-   "chg24": -2.35,
-   "vol24": 6033737
+   "chg24": -2.39,
+   "vol24": 6044274
   },
   {
    "pair": "AERO-USD",
    "tag": "LOG",
-   "chg24": -5.88,
-   "vol24": 3238102
+   "chg24": -6.57,
+   "vol24": 3223936
   },
   {
    "pair": "ALGO-USD",
    "tag": "LOG",
-   "chg24": -10.55,
-   "vol24": 6737911
+   "chg24": -9.41,
+   "vol24": 6836691
   },
   {
    "pair": "XLM-USD",
    "tag": "LOG",
-   "chg24": 1.76,
-   "vol24": 9183125
+   "chg24": 1.54,
+   "vol24": 9191746
   },
   {
    "pair": "VVV-USD",
    "tag": "LOG",
-   "chg24": 0.56,
-   "vol24": 8111000
+   "chg24": -0.93,
+   "vol24": 8108298
   }
  ],
  "events": [
-  {
-   "id": "L1399:BTC-USD",
-   "t": "2026-12-07T02:33:00.000Z",
-   "type": "scan",
-   "pair": "BTC-USD",
-   "detail": "), cash $24.42, pause=no"
-  },
   {
    "id": "L1400:PEPE-USD",
    "t": "2026-12-07T02:51:00.000Z",
@@ -604,6 +597,14 @@
    "pair": "ZETA-USD",
    "reason": "other",
    "detail": "+63.1%, vol $7.2M, fails $20M floor"
+  },
+  {
+   "id": "L1551:ZETA-USD",
+   "t": "2026-12-08T04:51:00.000Z",
+   "type": "zap",
+   "pair": "ZETA-USD",
+   "reason": "other",
+   "detail": "+57.3%, vol $7.0M, fails $20M floor"
   }
  ],
  "equity": [
@@ -2262,11 +2263,13 @@
   {
    "t": "2026-12-08T04:39:36.219Z",
    "v": 24.42
+  },
+  {
+   "t": "2026-12-08T05:06:43.851Z",
+   "v": 24.42
   }
  ],
  "log": [
-  "2026-12-07 21:53 ET | RUN | - | public list 404 pairs, new listings 2 (CARD equity / PEARL onchain s",
-  "2026-12-07 22:10 ET | SKIP | ZETA-USD | +41.7%, vol $5.8M, fails $20M floor",
   "2026-12-07 22:10 ET | RUN | - | public list 404 pairs, new listings 2 (CARD equity / PEARL onchain s",
   "2026-12-07 22:23 ET | SKIP | ZETA-USD | +39%, vol $5.8M, fails $20M floor",
   "2026-12-07 22:23 ET | RUN | - | public list 404 pairs, new listings 2 (CARD equity / PEARL onchain s",
@@ -2279,7 +2282,9 @@
   "2026-12-07 23:17 ET | SKIP | ZETA-USD | +48.8%, vol $6.4M, fails $20M floor",
   "2026-12-07 23:17 ET | RUN | - | public list 404 pairs, new listings 2 (CARD equity / PEARL onchain s",
   "2026-12-07 23:39 ET | SKIP | ZETA-USD | +63.1%, vol $7.2M, fails $20M floor",
-  "2026-12-07 23:39 ET | RUN | - | public list 404 pairs, new listings 2 (CARD equity / PEARL onchain s"
+  "2026-12-07 23:39 ET | RUN | - | public list 404 pairs, new listings 2 (CARD equity / PEARL onchain s",
+  "2026-12-07 23:51 ET | SKIP | ZETA-USD | +57.3%, vol $7.0M, fails $20M floor",
+  "2026-12-07 23:51 ET | RUN | - | public list 404 pairs, new listings 2 (CARD equity / PEARL onchain s"
  ],
  "rules": [
   [
